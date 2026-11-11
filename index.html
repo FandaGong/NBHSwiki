@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Normanhurst Wiki</title>
+  <meta name="description" content="A student-made wiki for Normanhurst Boys High School: subjects, electives, clubs, study tips and events.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand"><span class="brand-mark">N</span> Normanhurst Wiki</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+      <nav id="nav" class="nav">
+        <a href="#home">Home</a>
+        <a href="#year9">Year 9</a>
+        <a href="#senior">Year 11 &amp; 12</a>
+        <a href="#clubs">Clubs</a>
+        <a href="#study">Study</a>
+        <a href="#events">Events</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Normanhurst Boys High School</p>
+        <h1>The student guide to everything at Normanhurst.</h1>
+        <p class="lede">Subjects, electives, clubs, study tips and upcoming events — all in one place, written by students for students.</p>
+        <div class="search">
+          <input id="search" type="search" placeholder="Search subjects, clubs, events…" aria-label="Search the wiki" autocomplete="off">
+          <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <div class="cards home-cards">
+          <a class="home-card" href="#year9"><span class="ic">🧪</span><strong>Year 9 Electives</strong><span>Pick your stage 5 electives</span></a>
+          <a class="home-card" href="#senior"><span class="ic">🎓</span><strong>Year 11 &amp; 12</strong><span>HSC courses by faculty</span></a>
+          <a class="home-card" href="#clubs"><span class="ic">🤝</span><strong>Clubs</strong><span>Lunchtime &amp; after-school</span></a>
+          <a class="home-card" href="#study"><span class="ic">📚</span><strong>Study Tips</strong><span>How to study smarter</span></a>
+          <a class="home-card" href="#events"><span class="ic">📅</span><strong>Events</strong><span>SRC, prefects, grounds day</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- YEAR 9 -->
+    <section id="year9" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Subjects available</p>
+        <h2>Year 9 Electives</h2>
+        <div class="cards">
+          <article class="card" data-search><h3>Commerce</h3><p>Explores financial literacy, consumer choice, law, and basic business operations.</p></article>
+          <article class="card" data-search><h3>Design and Technology (DT)</h3><p>Hands-on design projects utilising various materials, tools, and digital manufacturing technologies.</p></article>
+          <article class="card" data-search><h3>Food Technology</h3><p>Examines nutrition, food properties, preparation skills, and the catering industry.</p></article>
+          <article class="card" data-search><h3>Enterprise Computing</h3><p>Coding, web design, hardware systems, and digital media creation.</p></article>
+          <article class="card" data-search><h3>Languages</h3><p>French, Japanese and more. Developing linguistic skills, cultural understanding, and global communication.</p></article>
+          <article class="card" data-search><h3>Music</h3><p>Performance, composition, and listening/analysing across various musical genres.</p></article>
+          <article class="card" data-search><h3>Photographic and Digital Media (PDM)</h3><p>Exploring darkroom photography, digital manipulation, video production, and media arts.</p></article>
+          <article class="card" data-search><h3>Visual Arts</h3><p>Practical artmaking across traditional mediums (painting, sculpture, drawing) alongside art history and criticism.</p></article>
+          <article class="card" data-search><h3>Visual Design</h3><p>Graphic, product and environmental design — creating visual solutions to real-world briefs.</p></article>
+          <article class="card" data-search><h3>Elective History</h3><p>Deep dives into historical periods, people and mysteries beyond the mandatory history course.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- YEAR 11 & 12 -->
+    <section id="senior" class="section alt">
+      <div class="wrap">
+        <p class="eyebrow">HSC courses</p>
+        <h2>Year 11 &amp; 12</h2>
+        <p class="section-lede">A broad selection of courses across multiple faculties to cater to diverse career paths and tertiary study.</p>
+        <div class="faculties">
+          <article class="faculty" data-search><h3>English</h3><ul class="chips"><li>English Advanced</li><li>English Standard</li><li>English Extension 1</li><li>English Extension 2</li><li>EAL/D</li></ul></article>
+          <article class="faculty" data-search><h3>Mathematics</h3><ul class="chips"><li>Mathematics Standard 1</li><li>Mathematics Standard 2</li><li>Mathematics Advanced</li><li>Mathematics Extension 1</li><li>Mathematics Extension 2</li></ul></article>
+          <article class="faculty" data-search><h3>Science</h3><ul class="chips"><li>Biology</li><li>Chemistry</li><li>Physics</li><li>Earth and Environmental Science</li><li>Investigating Science</li></ul></article>
+          <article class="faculty" data-search><h3>Humanities &amp; Social Sciences</h3><ul class="chips"><li>Modern History</li><li>Ancient History</li><li>History Extension</li><li>Legal Studies</li><li>Business Studies</li><li>Economics</li><li>Geography</li><li>Society and Culture</li></ul></article>
+          <article class="faculty" data-search><h3>Creative &amp; Performing Arts</h3><ul class="chips"><li>Visual Arts</li><li>Photographic and Digital Media (Content Endorsed)</li><li>Music 1</li><li>Music 2</li><li>Music Extension</li><li>Drama</li></ul></article>
+          <article class="faculty" data-search><h3>TAS (Technological and Applied Studies)</h3><ul class="chips"><li>Software Design and Development (SDD)</li><li>Engineering Studies</li><li>Design and Technology</li><li>Industrial Technology</li></ul></article>
+          <article class="faculty" data-search><h3>PDHPE</h3><ul class="chips"><li>Personal Development, Health and Physical Education</li><li>Community and Family Studies (CAFS)</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLUBS -->
+    <section id="clubs" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Extracurriculars</p>
+        <h2>Clubs Available to Join</h2>
+        <p class="section-lede">Get involved in the school community, build your resume, and meet like-minded peers through our lunchtime and after-school programs.</p>
+        <div class="cards">
+          <article class="card" data-search><h3>🗳️ SRC (Student Representative Council)</h3><p>Student-led voice focusing on school improvement, student welfare, and fundraising initiatives.</p></article>
+          <article class="card" data-search><h3>🎤 Debating &amp; Public Speaking</h3><p>Competitions including the Premier’s Debating Challenge and Mock Trial to sharpen rhetoric and critical thinking.</p></article>
+          <article class="card" data-search><h3>🤖 Robotics Club</h3><p>Building, coding, and engineering robots to compete in inter-school STEM challenges (e.g. FIRST Robotics).</p></article>
+          <article class="card" data-search><h3>♟️ Chess Club</h3><p>Open to all skill levels for casual matches, strategy workshops, and inter-school tournaments.</p></article>
+          <article class="card" data-search><h3>🌱 Environment &amp; Gardening Club</h3><p>Maintaining the school patch, driving recycling initiatives, and promoting sustainability on campus.</p></article>
+          <article class="card" data-search><h3>🎺 Music Ensembles</h3><p>Concert Band, Stage Band, String Ensemble, and Choir. Regular rehearsals culminating in school showcase nights.</p></article>
+          <article class="card" data-search><h3>✊ Social Justice League</h3><p>Raising awareness and organising community outreach programs for local and international charities.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDY -->
+    <section id="study" class="section alt">
+      <div class="wrap">
+        <p class="eyebrow">Study tips &amp; resources</p>
+        <h2>How to Study</h2>
+        <div class="callout">
+          <div>
+            <strong>Kyan’s Study Website</strong>
+            <p>Comprehensive, student-tested revision guides, productivity hacks, and interactive syllabus breakdowns.</p>
+          </div>
+          <!-- TODO: replace href="#" with Kyan's actual URL -->
+          <a class="btn" href="#" id="kyan-link" target="_blank" rel="noopener">Visit Kyan’s site →</a>
+        </div>
+        <div class="accordion">
+          <details data-search open>
+            <summary>🎯 Goal setting</summary>
+            <p>Set goals for each term that are specific and measurable (“lift Maths Advanced from 72% to 80%”) rather than vague (“do better at maths”). Break each into weekly actions, write them down, and check in at the end of every week.</p>
+          </details>
+          <details data-search>
+            <summary>🗓️ Mapping &amp; calendar</summary>
+            <p>Put every assessment due date, exam and event into one calendar at the start of term. Work backwards from each deadline to schedule drafts and revision blocks, and keep a weekly timetable that balances study, sport and rest.</p>
+          </details>
+          <details data-search>
+            <summary>🧠 Material consolidation</summary>
+            <p>Condense notes as you go — after each topic, summarise it onto a page or into flashcards. Use active recall (testing yourself) and spaced repetition (reviewing at growing intervals) instead of re-reading.</p>
+          </details>
+          <details data-search>
+            <summary>📝 Mock exams &amp; application</summary>
+            <p>Do past papers under timed, exam-like conditions. Mark them honestly against the marking guidelines, log every mistake, and revisit those topics. Practising application beats memorising content.</p>
+          </details>
+          <details data-search>
+            <summary>📖 How to study</summary>
+            <p>Study in focused blocks (e.g. 25–50 minutes) with short breaks, phone out of the room. Start with the hardest task, mix topics within a session, and explain concepts out loud as if teaching someone else.</p>
+          </details>
+          <details data-search>
+            <summary>🤝 Mentorship &amp; collaboration</summary>
+            <p>Ask older students who’ve done the course for advice and resources. Form small study groups to quiz each other and compare answers, and don’t hesitate to ask teachers for feedback on practice responses.</p>
+          </details>
+          <details data-search>
+            <summary>💙 Best wellbeing techniques</summary>
+            <p>Protect your sleep (8–10 hours), move every day, eat properly and stay connected with friends. Burnout hurts results more than a night off does. If things get heavy, talk to the school counsellor, your year adviser, or someone you trust.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events" class="section">
+      <div class="wrap">
+        <p class="eyebrow">What's on</p>
+        <h2>Upcoming School Events</h2>
+        <p class="section-lede">Keep track of major community events, leadership days, and school service initiatives.</p>
+        <div class="timeline">
+          <article class="event" data-search><span class="tag">SRC</span><h3>SRC Leadership Summit &amp; Fundraisers</h3><p>Regular thematic mufti days, bake sales, and charity drives coordinated by your student representatives.</p></article>
+          <article class="event" data-search><span class="tag">Prefects</span><h3>Prefect Induction &amp; Initiative Weeks</h3><p>Formal induction ceremonies for the incoming student leadership team, followed by mental health awareness and spirit weeks.</p></article>
+          <article class="event" data-search><span class="tag">Community</span><h3>School Grounds &amp; Working Bee Day</h3><p>A community-focused day where students, parents, and staff collaborate to landscape, plant native gardens, and refresh the campus environment.</p></article>
+          <article class="event" data-search><span class="tag">Arts</span><h3>Creative Arts Showcase</h3><p>PDM &amp; Visual Arts Exhibition — an annual gallery evening displaying major works, photography series, and digital media projects from elective students.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Normanhurst Wiki — a student-run project. Not an official school website.</p>
+      <p><a href="https://github.com/FandaGong/NBHSwiki">Suggest an edit on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
