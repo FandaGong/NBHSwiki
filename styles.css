@@ -8,6 +8,7 @@
   --navy: #13285a;
   --accent: #d4a017;
   --accent-soft: #fbf1d3;
+  --link: #8a6400;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(19, 40, 90, .06), 0 4px 16px rgba(19, 40, 90, .06);
 }
@@ -23,6 +24,7 @@
     --navy: #0a1430;
     --accent: #f0c04a;
     --accent-soft: #2e2711;
+    --link: #f0c04a;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
   }
 }
@@ -129,6 +131,8 @@ p { margin: 0; }
   padding: 1.15rem 1.25rem; box-shadow: var(--shadow);
 }
 .card p, .event p { color: var(--muted); font-size: .95rem; }
+.card-link { display: inline-block; margin-top: .6rem; font-weight: 600; font-size: .9rem; color: var(--link); text-decoration: none; }
+.card-link:hover { text-decoration: underline; }
 
 /* Faculties */
 .faculties { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
