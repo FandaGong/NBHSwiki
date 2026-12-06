@@ -155,31 +155,34 @@
   }
 
   // ---------- Bell times: highlight the current period (Sydney time) ----------
-  const bells = document.getElementById('bells');
-  if (bells) {
+  const bellTables = { regular: document.getElementById('bells-regular'), wed: document.getElementById('bells-wed') };
+  if (bellTables.regular) {
     const status = document.getElementById('bell-status');
+    const tabs = [...document.querySelectorAll('[data-bells]')];
+    const show = key => {
+      tabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.bells === key)));
+      Object.entries(bellTables).forEach(([k, t]) => { t.hidden = k !== key; });
+    };
+    tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.bells)));
+
+    const now = () => new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date()).reduce((o, p) => (o[p.type] = p.value, o), {});
     function tick() {
-      const parts = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-        .formatToParts(new Date()).reduce((o, p) => (o[p.type] = p.value, o), {});
+      const parts = now();
       const mins = (+parts.hour) * 60 + (+parts.minute);
       const day = parts.weekday;
-      const rows = [...bells.querySelectorAll('tbody tr')];
-      rows.forEach(r => r.classList.remove('now'));
-      if (['Mon', 'Tue', 'Thu', 'Fri'].includes(day)) {
-        const row = rows.find(r => mins >= +r.dataset.start && mins < +r.dataset.end);
-        if (row) {
-          row.classList.add('now');
-          const left = +row.dataset.end - mins;
-          status.textContent = `${row.cells[0].textContent} ends in ${left} min.`;
-        } else {
-          status.textContent = mins < +rows[0].dataset.start ? 'School hasn’t started yet today.' : 'Classes from this timetable are finished for today.';
-        }
-      } else if (day === 'Wed') {
-        status.textContent = 'It’s Wednesday — sport day runs a different bell timetable.';
+      document.querySelectorAll('.bells tr.now').forEach(r => r.classList.remove('now'));
+      if (day === 'Sat' || day === 'Sun') { status.textContent = 'It’s the weekend — enjoy the break!'; return; }
+      const rows = [...bellTables[day === 'Wed' ? 'wed' : 'regular'].querySelectorAll('tbody tr')];
+      const row = rows.find(r => mins >= +r.dataset.start && mins < +r.dataset.end);
+      if (row) {
+        row.classList.add('now');
+        status.textContent = row.dataset.note || `${row.cells[0].textContent} ends in ${+row.dataset.end - mins} min.`;
       } else {
-        status.textContent = 'It’s the weekend — enjoy the break!';
+        status.textContent = mins < +rows[0].dataset.start ? 'School hasn’t started yet today.' : 'School’s finished for today.';
       }
     }
+    show(now().weekday === 'Wed' ? 'wed' : 'regular');
     tick();
     setInterval(tick, 30000);
   }

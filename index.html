@@ -67,8 +67,11 @@
 
           <article class="card" data-search data-title="Daily bell times" data-keywords="bells timetable periods recess lunch">
             <h3>Daily bell times</h3>
-            <p>Monday, Tuesday, Thursday &amp; Friday</p>
-            <table class="bells" id="bells">
+            <div class="calc-mode bell-tabs" role="group" aria-label="Day">
+              <button type="button" data-bells="regular" aria-pressed="true">Mon, Tue, Thu, Fri</button>
+              <button type="button" data-bells="wed" aria-pressed="false">Wednesday</button>
+            </div>
+            <table class="bells" id="bells-regular">
               <thead><tr><th>Period</th><th>Time</th></tr></thead>
               <tbody>
                 <tr data-start="520" data-end="575"><td>Period 1</td><td>8:40 – 9:35 am</td></tr>
@@ -78,8 +81,22 @@
                 <tr data-start="701" data-end="754"><td>Period 4</td><td>11:41 am – 12:34 pm</td></tr>
                 <tr data-start="754" data-end="794" class="break"><td>Lunch</td><td>12:34 – 1:14 pm</td></tr>
                 <tr data-start="794" data-end="847"><td>Period 5</td><td>1:14 – 2:07 pm</td></tr>
+                <tr data-start="847" data-end="900"><td>Period 6</td><td>2:07 – 3:00 pm</td></tr>
               </tbody>
             </table>
+            <table class="bells" id="bells-wed" hidden>
+              <thead><tr><th>Period</th><th>Time</th></tr></thead>
+              <tbody>
+                <tr data-start="520" data-end="575"><td>Period 1</td><td>8:40 – 9:35 am</td></tr>
+                <tr data-start="575" data-end="616"><td>Period 2</td><td>9:35 – 10:16 am</td></tr>
+                <tr data-start="616" data-end="642"><td>Period 3</td><td>10:16 – 10:42 am</td></tr>
+                <tr data-start="642" data-end="662" class="break"><td>Recess</td><td>10:42 – 11:02 am</td></tr>
+                <tr data-start="662" data-end="710"><td>Period 4</td><td>11:02 – 11:50 am</td></tr>
+                <tr data-start="710" data-end="750" class="break"><td>Lunch</td><td>11:50 am – 12:30 pm</td></tr>
+                <tr data-start="750" data-end="900" data-note="It’s sport afternoon — check the Teams timetable for your sport’s times."><td>Sport</td><td>From 12:30 pm</td></tr>
+              </tbody>
+            </table>
+            <p class="bell-status muted" style="font-size:.85rem">⚽ Wednesday is sport day — certain sports leave early, so check the Teams timetable.</p>
             <p class="bell-status" id="bell-status"></p>
           </article>
         </div>
