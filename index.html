@@ -6,20 +6,21 @@
   <title>Normanhurst Wiki</title>
   <meta name="description" content="A student-made wiki for Normanhurst Boys High School: subjects, electives, clubs, sport, study tips, events and FAQs.">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/material-symbols-rounded-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23b71c1c'/><text x='32' y='44' font-family='Roboto,Arial,sans-serif' font-size='34' font-weight='700' fill='%23ffcac4' text-anchor='middle'>N</text></svg>">
 </head>
 <body>
   <header id="site-header"></header>
 
   <main>
-    <section class="hero">
+    <section class="hero home">
       <div class="wrap">
         <h1>The student guide to everything at Normanhurst.</h1>
         <p class="lede">Subjects, electives, clubs, sport, study tips and events, all in one place, written by students for students.</p>
         <div class="search">
-          <input id="search" type="search" placeholder="Search the wiki, try “robotics”, “Ext 1” or “Duke of Ed”" aria-label="Search the wiki" autocomplete="off">
+          <div class="search-bar"><span class="ms" aria-hidden="true">search</span><input id="search" type="search" placeholder="Try “robotics”, “Ext 1” or “Duke of Ed”" aria-label="Search the wiki" autocomplete="off"></div>
           <div id="search-results" class="search-results" hidden></div>
         </div>
       </div>
@@ -27,14 +28,15 @@
 
     <section class="section">
       <div class="wrap">
-        <div class="page-cards">
-          <a class="page-card" href="electives.html"><span class="ic">🧪</span><strong>Year 9 &amp; 10 Electives</strong><span>16 electives explained in detail</span></a>
-          <a class="page-card" href="hsc.html"><span class="ic">🎓</span><strong>Year 11 &amp; 12</strong><span>HSC courses + unit calculator</span></a>
-          <a class="page-card" href="clubs.html"><span class="ic">🤝</span><strong>Clubs &amp; Sport</strong><span>Find a club that fits your vibe</span></a>
-          <a class="page-card" href="study.html"><span class="ic">📚</span><strong>Study Tips</strong><span>7 pillars of studying smarter</span></a>
-          <a class="page-card" href="events.html"><span class="ic">📅</span><strong>Events</strong><span>What’s on, term by term</span></a>
-          <a class="page-card" href="faq.html"><span class="ic">❓</span><strong>FAQ</strong><span>Answers to common questions</span></a>
-        </div>
+        <h2 class="visually-hidden">Explore the wiki</h2>
+        <ul class="dest-list">
+          <li><a class="dest-item state" href="electives.html"><span class="lead"><span class="ms" aria-hidden="true">science</span></span><span class="text"><strong>Year 9 &amp; 10 Electives</strong><span>16 electives explained in detail</span></span><span class="ms trail" aria-hidden="true">arrow_forward</span></a></li>
+          <li><a class="dest-item state" href="hsc.html"><span class="lead"><span class="ms" aria-hidden="true">school</span></span><span class="text"><strong>Year 11 &amp; 12</strong><span>HSC courses + unit calculator</span></span><span class="ms trail" aria-hidden="true">arrow_forward</span></a></li>
+          <li><a class="dest-item state" href="clubs.html"><span class="lead"><span class="ms" aria-hidden="true">groups</span></span><span class="text"><strong>Clubs &amp; Sport</strong><span>Find a club that fits your vibe</span></span><span class="ms trail" aria-hidden="true">arrow_forward</span></a></li>
+          <li><a class="dest-item state" href="study.html"><span class="lead"><span class="ms" aria-hidden="true">menu_book</span></span><span class="text"><strong>Study Tips</strong><span>7 pillars of studying smarter</span></span><span class="ms trail" aria-hidden="true">arrow_forward</span></a></li>
+          <li><a class="dest-item state" href="events.html"><span class="lead"><span class="ms" aria-hidden="true">calendar_month</span></span><span class="text"><strong>Events</strong><span>What’s on, term by term</span></span><span class="ms trail" aria-hidden="true">arrow_forward</span></a></li>
+          <li><a class="dest-item state" href="faq.html"><span class="lead"><span class="ms" aria-hidden="true">help</span></span><span class="text"><strong>FAQ</strong><span>Answers to common questions</span></span><span class="ms trail" aria-hidden="true">arrow_forward</span></a></li>
+        </ul>
       </div>
     </section>
 
@@ -45,7 +47,7 @@
         </div>
         <div class="quickref">
           <article class="card" data-search data-title="School overview">
-            <h3>About NBHS</h3>
+            <h3><span class="ms" aria-hidden="true">info</span>About NBHS</h3>
             <p>Founded in 1958, Normanhurst Boys High School is an academically selective public high school in Sydney’s Upper North Shore.</p>
             <div class="stats">
               <div class="stat"><strong>1958</strong><span>Founded</span></div>
@@ -55,17 +57,17 @@
             </div>
             <span class="label">School motto</span>
             <p class="motto">Know Thyself</p>
-            <span class="label" style="margin-top:1rem">Core values</span>
+            <span class="label">Core values</span>
             <ul class="chips">
               <li>Integrity</li><li>Responsibility</li><li>Ethical conduct</li><li>Respect</li><li>Curiosity</li><li>Leadership</li><li>Camaraderie</li>
             </ul>
           </article>
 
           <article class="card" data-search data-title="Daily bell times" data-keywords="bells timetable periods recess lunch">
-            <h3>Daily bell times</h3>
+            <h3><span class="ms" aria-hidden="true">schedule</span>Daily bell times</h3>
             <div class="calc-mode bell-tabs" role="group" aria-label="Day">
-              <button type="button" data-bells="regular" aria-pressed="true">Mon, Tue, Thu, Fri</button>
-              <button type="button" data-bells="wed" aria-pressed="false">Wednesday</button>
+              <button class="state" type="button" data-bells="regular" aria-pressed="true">Mon, Tue, Thu, Fri</button>
+              <button class="state" type="button" data-bells="wed" aria-pressed="false">Wednesday</button>
             </div>
             <table class="bells" id="bells-regular">
               <thead><tr><th>Period</th><th>Time</th></tr></thead>
@@ -92,7 +94,7 @@
                 <tr data-start="750" data-end="900" data-note="It’s sport afternoon. Check the Teams timetable for your sport’s times."><td>Sport</td><td>From 12:30 pm</td></tr>
               </tbody>
             </table>
-            <p class="bell-status muted" style="font-size:.85rem">⚽ Wednesday is sport day. Certain sports leave early, so check the Teams timetable.</p>
+            <p class="bell-status"><span class="ms" aria-hidden="true">sports_soccer</span><span>Wednesday is sport day. Certain sports leave early, so check the Teams timetable.</span></p>
             <p class="bell-status" id="bell-status"></p>
           </article>
         </div>
@@ -103,10 +105,10 @@
       <div class="wrap">
         <div class="callout">
           <div>
-            <strong>📊 Kyan’s StudyLytical Hub</strong>
-            <p>Log your study sessions, track confidence across 15+ subjects, and get data insights to cut procrastination.</p>
+            <span class="lead"><span class="ms" aria-hidden="true">insights</span></span>
+            <div><strong>Kyan’s StudyLytical Hub</strong><p>Log your study sessions, track confidence across 15+ subjects, and get data insights to cut procrastination.</p></div>
           </div>
-          <a class="btn" data-kyan href="#">Open StudyLytical →</a>
+          <a class="btn state" data-kyan href="#">Open StudyLytical<span class="ms" aria-hidden="true">open_in_new</span></a>
         </div>
       </div>
     </section>

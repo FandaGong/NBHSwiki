@@ -22,42 +22,43 @@
     const units = picked.reduce((s, b) => s + +b.dataset.units, 0);
     const target = mode === 11 ? 12 : 10;
     const checks = [];
-    const add = (cls, text) => checks.push(`<li class="${cls}">${text}</li>`);
+    const ICON = { ok: 'check_circle', warn: 'warning', bad: 'error', info: 'info' };
+    const add = (cls, text) => checks.push(`<li class="${cls}"><span class="ms" aria-hidden="true">${ICON[cls]}</span><span>${text}</span></li>`);
 
     // English
     const english = picked.filter(b => 'english' in b.dataset);
-    if (english.length === 1) add('ok', `✅ English included (${name(english[0])})`);
-    else if (english.length === 0) add('bad', '❌ English is compulsory. Pick one English course');
-    else add('bad', '❌ Pick only one of English Advanced, Standard or EAL/D');
+    if (english.length === 1) add('ok', `English included (${name(english[0])})`);
+    else if (english.length === 0) add('bad', 'English is compulsory. Pick one English course');
+    else add('bad', 'Pick only one of English Advanced, Standard or EAL/D');
 
     // Units
-    if (units >= target) add('ok', `✅ ${units} units, meets the ${target}-unit minimum`);
-    else add('warn', `⚠️ Need ${target - units} more unit${target - units === 1 ? '' : 's'} (minimum ${target})`);
-    if (mode === 11 && units > 14) add('warn', '⚠️ That’s a heavy load. Most students take 12–13 units in Year 11');
+    if (units >= target) add('ok', `${units} units, meets the ${target}-unit minimum`);
+    else add('warn', `Need ${target - units} more unit${target - units === 1 ? '' : 's'} (minimum ${target})`);
+    if (mode === 11 && units > 14) add('warn', 'That’s a heavy load. Most students take 12–13 units in Year 11');
 
     // Mutually exclusive courses
     const groups = {};
     picked.forEach(b => { if (b.dataset.excl) (groups[b.dataset.excl] ||= []).push(b); });
-    if ((groups.maths || []).length > 1) add('bad', '❌ Choose only one of Maths Standard 1, Standard 2 or Advanced');
-    if ((groups.music || []).length > 1) add('bad', '❌ Music 1 and Music 2 can’t be taken together');
-    if ((groups.french || []).length > 1) add('bad', '❌ Choose either French Beginners or French Continuers, not both');
-    if ((groups.japanese || []).length > 1) add('bad', '❌ Choose either Japanese Beginners or Japanese Continuers, not both');
+    if ((groups.maths || []).length > 1) add('bad', 'Choose only one of Maths Standard 1, Standard 2 or Advanced');
+    if ((groups.music || []).length > 1) add('bad', 'Music 1 and Music 2 can’t be taken together');
+    if ((groups.french || []).length > 1) add('bad', 'Choose either French Beginners or French Continuers, not both');
+    if ((groups.japanese || []).length > 1) add('bad', 'Choose either Japanese Beginners or Japanese Continuers, not both');
 
     // Prerequisites and Year 12-only courses
     picked.forEach(b => {
-      if (mode === 11 && 'y12' in b.dataset) add('bad', `❌ ${name(b)} is only offered in Year 12`);
+      if (mode === 11 && 'y12' in b.dataset) add('bad', `${name(b)} is only offered in Year 12`);
       if (b.dataset.req) {
         const reqs = b.dataset.req.split('|');
-        if (!reqs.some(id => $(id).checked)) add('bad', `❌ ${name(b)} needs ${reqs.map(id => name($(id))).join(' or ')}`);
+        if (!reqs.some(id => $(id).checked)) add('bad', `${name(b)} needs ${reqs.map(id => name($(id))).join(' or ')}`);
       }
     });
 
     // ATAR eligibility (Year 12)
     if (mode === 12) {
       const atarUnits = picked.filter(b => !('noatar' in b.dataset)).reduce((s, b) => s + +b.dataset.units, 0);
-      if (atarUnits >= 10 && english.length === 1) add('ok', `✅ ${atarUnits} ATAR units, ATAR-eligible pattern`);
-      else add('warn', `⚠️ ${atarUnits} ATAR units. You need 10+ (including English) for an ATAR`);
-      if (picked.some(b => 'noatar' in b.dataset)) add('warn', 'ℹ️ PDM is a Content Endorsed Course, so it doesn’t count towards your ATAR');
+      if (atarUnits >= 10 && english.length === 1) add('ok', `${atarUnits} ATAR units, ATAR-eligible pattern`);
+      else add('warn', `${atarUnits} ATAR units. You need 10+ (including English) for an ATAR`);
+      if (picked.some(b => 'noatar' in b.dataset)) add('info', 'PDM is a Content Endorsed Course, so it doesn’t count towards your ATAR');
     }
 
     $('units').textContent = units;

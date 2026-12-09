@@ -6,9 +6,10 @@
   <title>Year 11 &amp; 12 · Normanhurst Wiki</title>
   <meta name="description" content="HSC courses at Normanhurst Boys High School, an interactive unit calculator, and links to HSC scaling reports.">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/material-symbols-rounded-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23b71c1c'/><text x='32' y='44' font-family='Roboto,Arial,sans-serif' font-size='34' font-weight='700' fill='%23ffcac4' text-anchor='middle'>N</text></svg>">
 </head>
 <body>
   <header id="site-header"></header>
@@ -29,8 +30,8 @@
         </div>
 
         <div class="calc-mode" role="group" aria-label="Year">
-          <button type="button" data-mode="11" aria-pressed="true">Year 11</button>
-          <button type="button" data-mode="12" aria-pressed="false">Year 12</button>
+          <button class="state" type="button" data-mode="11" aria-pressed="true">Year 11</button>
+          <button class="state" type="button" data-mode="12" aria-pressed="false">Year 12</button>
         </div>
 
         <div class="calc">
@@ -38,89 +39,89 @@
             <article class="card faculty" data-search data-title="English courses" data-keywords="hsc year 11 12">
               <h3>English</h3>
               <div class="subjects">
-                <div class="subj"><input type="checkbox" id="eng-adv" data-units="2" data-excl="english" data-english><label for="eng-adv">English Advanced <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="eng-std" data-units="2" data-excl="english" data-english><label for="eng-std">English Standard <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="eng-x1" data-units="1" data-req="eng-adv"><label for="eng-x1">English Extension 1 <span class="u">1u</span></label></div>
-                <div class="subj y12only"><input type="checkbox" id="eng-x2" data-units="1" data-req="eng-x1" data-y12><label for="eng-x2">English Extension 2 <span class="u">1u</span></label></div>
-                <div class="subj"><input type="checkbox" id="eald" data-units="2" data-excl="english" data-english><label for="eald">EAL/D <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="eng-adv" data-units="2" data-excl="english" data-english><label class="state" for="eng-adv">English Advanced <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="eng-std" data-units="2" data-excl="english" data-english><label class="state" for="eng-std">English Standard <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="eng-x1" data-units="1" data-req="eng-adv"><label class="state" for="eng-x1">English Extension 1 <span class="u">1u</span></label></div>
+                <div class="subj y12only"><input type="checkbox" id="eng-x2" data-units="1" data-req="eng-x1" data-y12><label class="state" for="eng-x2">English Extension 2 <span class="u">1u</span></label></div>
+                <div class="subj"><input type="checkbox" id="eald" data-units="2" data-excl="english" data-english><label class="state" for="eald">EAL/D <span class="u">2u</span></label></div>
               </div>
             </article>
 
             <article class="card faculty" data-search data-title="Mathematics courses" data-keywords="maths hsc ext 1 ext 2 extension">
               <h3>Mathematics</h3>
               <div class="subjects">
-                <div class="subj"><input type="checkbox" id="m-std1" data-units="2" data-excl="maths"><label for="m-std1">Mathematics Standard 1 <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="m-std2" data-units="2" data-excl="maths"><label for="m-std2">Mathematics Standard 2 <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="m-adv" data-units="2" data-excl="maths"><label for="m-adv">Mathematics Advanced <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="m-x1" data-units="1" data-req="m-adv"><label for="m-x1">Mathematics Extension 1 <span class="u">1u</span></label></div>
-                <div class="subj y12only"><input type="checkbox" id="m-x2" data-units="1" data-req="m-x1" data-y12><label for="m-x2">Mathematics Extension 2 <span class="u">1u</span></label></div>
+                <div class="subj"><input type="checkbox" id="m-std1" data-units="2" data-excl="maths"><label class="state" for="m-std1">Mathematics Standard 1 <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="m-std2" data-units="2" data-excl="maths"><label class="state" for="m-std2">Mathematics Standard 2 <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="m-adv" data-units="2" data-excl="maths"><label class="state" for="m-adv">Mathematics Advanced <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="m-x1" data-units="1" data-req="m-adv"><label class="state" for="m-x1">Mathematics Extension 1 <span class="u">1u</span></label></div>
+                <div class="subj y12only"><input type="checkbox" id="m-x2" data-units="1" data-req="m-x1" data-y12><label class="state" for="m-x2">Mathematics Extension 2 <span class="u">1u</span></label></div>
               </div>
             </article>
 
             <article class="card faculty" data-search data-title="Science courses" data-keywords="hsc">
               <h3>Science</h3>
               <div class="subjects">
-                <div class="subj"><input type="checkbox" id="bio" data-units="2"><label for="bio">Biology <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="chem" data-units="2"><label for="chem">Chemistry <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="phys" data-units="2"><label for="phys">Physics <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="eesc" data-units="2"><label for="eesc">Earth and Environmental Science <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="isci" data-units="2"><label for="isci">Investigating Science <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="bio" data-units="2"><label class="state" for="bio">Biology <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="chem" data-units="2"><label class="state" for="chem">Chemistry <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="phys" data-units="2"><label class="state" for="phys">Physics <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="eesc" data-units="2"><label class="state" for="eesc">Earth and Environmental Science <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="isci" data-units="2"><label class="state" for="isci">Investigating Science <span class="u">2u</span></label></div>
               </div>
             </article>
 
             <article class="card faculty" data-search data-title="Humanities & Social Sciences courses" data-keywords="hsie hass history legal business economics geography">
               <h3>Humanities &amp; Social Sciences</h3>
               <div class="subjects">
-                <div class="subj"><input type="checkbox" id="modhist" data-units="2"><label for="modhist">Modern History <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="anchist" data-units="2"><label for="anchist">Ancient History <span class="u">2u</span></label></div>
-                <div class="subj y12only"><input type="checkbox" id="histx" data-units="1" data-req="modhist|anchist" data-y12><label for="histx">History Extension <span class="u">1u</span></label></div>
-                <div class="subj"><input type="checkbox" id="legal" data-units="2"><label for="legal">Legal Studies <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="bus" data-units="2"><label for="bus">Business Studies <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="eco" data-units="2"><label for="eco">Economics <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="geo" data-units="2"><label for="geo">Geography <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="sac" data-units="2"><label for="sac">Society and Culture <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="modhist" data-units="2"><label class="state" for="modhist">Modern History <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="anchist" data-units="2"><label class="state" for="anchist">Ancient History <span class="u">2u</span></label></div>
+                <div class="subj y12only"><input type="checkbox" id="histx" data-units="1" data-req="modhist|anchist" data-y12><label class="state" for="histx">History Extension <span class="u">1u</span></label></div>
+                <div class="subj"><input type="checkbox" id="legal" data-units="2"><label class="state" for="legal">Legal Studies <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="bus" data-units="2"><label class="state" for="bus">Business Studies <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="eco" data-units="2"><label class="state" for="eco">Economics <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="geo" data-units="2"><label class="state" for="geo">Geography <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="sac" data-units="2"><label class="state" for="sac">Society and Culture <span class="u">2u</span></label></div>
               </div>
             </article>
 
             <article class="card faculty" data-search data-title="Creative & Performing Arts courses" data-keywords="capa music art drama pdm">
               <h3>Creative &amp; Performing Arts</h3>
               <div class="subjects">
-                <div class="subj"><input type="checkbox" id="va" data-units="2"><label for="va">Visual Arts <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="pdm" data-units="2" data-noatar><label for="pdm">Photographic and Digital Media (CEC) <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="mus1" data-units="2" data-excl="music"><label for="mus1">Music 1 <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="mus2" data-units="2" data-excl="music"><label for="mus2">Music 2 <span class="u">2u</span></label></div>
-                <div class="subj y12only"><input type="checkbox" id="musx" data-units="1" data-req="mus2" data-y12><label for="musx">Music Extension <span class="u">1u</span></label></div>
-                <div class="subj"><input type="checkbox" id="drama" data-units="2"><label for="drama">Drama <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="va" data-units="2"><label class="state" for="va">Visual Arts <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="pdm" data-units="2" data-noatar><label class="state" for="pdm">Photographic and Digital Media (CEC) <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="mus1" data-units="2" data-excl="music"><label class="state" for="mus1">Music 1 <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="mus2" data-units="2" data-excl="music"><label class="state" for="mus2">Music 2 <span class="u">2u</span></label></div>
+                <div class="subj y12only"><input type="checkbox" id="musx" data-units="1" data-req="mus2" data-y12><label class="state" for="musx">Music Extension <span class="u">1u</span></label></div>
+                <div class="subj"><input type="checkbox" id="drama" data-units="2"><label class="state" for="drama">Drama <span class="u">2u</span></label></div>
               </div>
             </article>
 
             <article class="card faculty" data-search data-title="TAS courses" data-keywords="technological applied studies software sdd engineering">
               <h3>TAS (Technological &amp; Applied Studies)</h3>
               <div class="subjects">
-                <div class="subj"><input type="checkbox" id="sweng" data-units="2"><label for="sweng">Software Engineering (formerly SDD) <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="engst" data-units="2"><label for="engst">Engineering Studies <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="dt" data-units="2"><label for="dt">Design and Technology <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="indtech" data-units="2"><label for="indtech">Industrial Technology <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="sweng" data-units="2"><label class="state" for="sweng">Software Engineering (formerly SDD) <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="engst" data-units="2"><label class="state" for="engst">Engineering Studies <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="dt" data-units="2"><label class="state" for="dt">Design and Technology <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="indtech" data-units="2"><label class="state" for="indtech">Industrial Technology <span class="u">2u</span></label></div>
               </div>
             </article>
 
             <article class="card faculty" data-search data-title="Languages courses" data-keywords="languages french japanese beginners continuers extension hsc">
               <h3>Languages</h3>
               <div class="subjects">
-                <div class="subj"><input type="checkbox" id="fr-beg" data-units="2" data-excl="french"><label for="fr-beg">French Beginners <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="fr-cont" data-units="2" data-excl="french"><label for="fr-cont">French Continuers <span class="u">2u</span></label></div>
-                <div class="subj y12only"><input type="checkbox" id="fr-x" data-units="1" data-req="fr-cont" data-y12><label for="fr-x">French Extension <span class="u">1u</span></label></div>
-                <div class="subj"><input type="checkbox" id="jp-beg" data-units="2" data-excl="japanese"><label for="jp-beg">Japanese Beginners <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="jp-cont" data-units="2" data-excl="japanese"><label for="jp-cont">Japanese Continuers <span class="u">2u</span></label></div>
-                <div class="subj y12only"><input type="checkbox" id="jp-x" data-units="1" data-req="jp-cont" data-y12><label for="jp-x">Japanese Extension <span class="u">1u</span></label></div>
+                <div class="subj"><input type="checkbox" id="fr-beg" data-units="2" data-excl="french"><label class="state" for="fr-beg">French Beginners <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="fr-cont" data-units="2" data-excl="french"><label class="state" for="fr-cont">French Continuers <span class="u">2u</span></label></div>
+                <div class="subj y12only"><input type="checkbox" id="fr-x" data-units="1" data-req="fr-cont" data-y12><label class="state" for="fr-x">French Extension <span class="u">1u</span></label></div>
+                <div class="subj"><input type="checkbox" id="jp-beg" data-units="2" data-excl="japanese"><label class="state" for="jp-beg">Japanese Beginners <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="jp-cont" data-units="2" data-excl="japanese"><label class="state" for="jp-cont">Japanese Continuers <span class="u">2u</span></label></div>
+                <div class="subj y12only"><input type="checkbox" id="jp-x" data-units="1" data-req="jp-cont" data-y12><label class="state" for="jp-x">Japanese Extension <span class="u">1u</span></label></div>
               </div>
             </article>
 
             <article class="card faculty" data-search data-title="PDHPE courses" data-keywords="cafs pe health">
               <h3>PDHPE</h3>
               <div class="subjects">
-                <div class="subj"><input type="checkbox" id="pdhpe" data-units="2"><label for="pdhpe">Personal Development, Health and Physical Education <span class="u">2u</span></label></div>
-                <div class="subj"><input type="checkbox" id="cafs" data-units="2"><label for="cafs">Community and Family Studies (CAFS) <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="pdhpe" data-units="2"><label class="state" for="pdhpe">Personal Development, Health and Physical Education <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="cafs" data-units="2"><label class="state" for="cafs">Community and Family Studies (CAFS) <span class="u">2u</span></label></div>
               </div>
             </article>
           </div>
@@ -131,11 +132,11 @@
             <ul class="checks" id="checks"></ul>
             <p class="picked" id="picked"></p>
             <p class="legend">Dashed outline = Year 12-only course. Wellbeing Period isn’t counted in units.</p>
-            <button class="btn ghost" type="button" id="reset" style="margin-top:.9rem">Clear selection</button>
+            <button class="btn outlined state" type="button" id="reset">Clear selection</button>
           </aside>
         </div>
 
-        <p class="note" style="margin-top:1.5rem">This calculator is a planning aid built by students. Always confirm your pattern of study with the Careers Adviser and the official NESA rules.</p>
+        <p class="note"><span class="ms" aria-hidden="true">info</span><span>This calculator is a planning aid built by students. Always confirm your pattern of study with the Careers Adviser and the official NESA rules.</span></p>
       </div>
     </section>
 
@@ -147,16 +148,16 @@
         </div>
         <div class="links-list">
           <div class="card link-row" data-search data-title="UAC Scaling Report 2025" data-keywords="scaling graphs atar">
-            <div><h3>📈 Report on the Scaling of the 2025 NSW HSC</h3><p class="muted">UAC’s official report, with scaled mean marks and graphs for every course.</p></div>
-            <a class="text-link" href="https://uac.edu.au/assets/documents/scaling-reports/scaling-report-2025-nsw-hsc.pdf" target="_blank" rel="noopener">Open PDF →</a>
+            <div><h3><span class="ms" aria-hidden="true">insights</span>Report on the Scaling of the 2025 NSW HSC</h3><p class="muted">UAC’s official report, with scaled mean marks and graphs for every course.</p></div>
+            <a class="btn tonal state" href="https://uac.edu.au/assets/documents/scaling-reports/scaling-report-2025-nsw-hsc.pdf" target="_blank" rel="noopener">Open PDF<span class="ms" aria-hidden="true">open_in_new</span></a>
           </div>
           <div class="card link-row" data-search data-title="All UAC scaling reports" data-keywords="scaling graphs atar past years">
-            <div><h3>🗂️ Past scaling reports (2007 onwards)</h3><p class="muted">Compare how courses have scaled over the years.</p></div>
-            <a class="text-link" href="https://www.uac.edu.au/media-centre/publications" target="_blank" rel="noopener">UAC publications →</a>
+            <div><h3><span class="ms" aria-hidden="true">menu_book</span>Past scaling reports (2007 onwards)</h3><p class="muted">Compare how courses have scaled over the years.</p></div>
+            <a class="btn tonal state" href="https://www.uac.edu.au/media-centre/publications" target="_blank" rel="noopener">UAC publications<span class="ms" aria-hidden="true">open_in_new</span></a>
           </div>
           <div class="card link-row" data-search data-title="How the ATAR works" data-keywords="scaling atar">
-            <div><h3>🎯 How the ATAR is calculated</h3><p class="muted">UAC’s explainer on ATAR eligibility, scaling and aggregates.</p></div>
-            <a class="text-link" href="https://www.uac.edu.au/future-applicants/atar" target="_blank" rel="noopener">UAC ATAR guide →</a>
+            <div><h3><span class="ms" aria-hidden="true">flag</span>How the ATAR is calculated</h3><p class="muted">UAC’s explainer on ATAR eligibility, scaling and aggregates.</p></div>
+            <a class="btn tonal state" href="https://www.uac.edu.au/future-applicants/atar" target="_blank" rel="noopener">UAC ATAR guide<span class="ms" aria-hidden="true">open_in_new</span></a>
           </div>
         </div>
       </div>

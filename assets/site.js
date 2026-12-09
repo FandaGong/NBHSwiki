@@ -1,38 +1,63 @@
 // Shared header, footer, dark mode, deep links and site-wide search.
 (function () {
   const PAGES = [
-    { href: 'index.html', label: 'Home' },
-    { href: 'electives.html', label: 'Year 9 & 10' },
-    { href: 'hsc.html', label: 'Year 11 & 12' },
-    { href: 'clubs.html', label: 'Clubs & Sport' },
-    { href: 'study.html', label: 'Study' },
-    { href: 'events.html', label: 'Events' },
-    { href: 'faq.html', label: 'FAQ' },
+    { href: 'index.html', label: 'Home', short: 'Home', icon: 'home' },
+    { href: 'electives.html', label: 'Year 9 & 10 Electives', short: 'Yr 9–10', icon: 'science' },
+    { href: 'hsc.html', label: 'Year 11 & 12', short: 'Yr 11–12', icon: 'school' },
+    { href: 'clubs.html', label: 'Clubs & Sport', short: 'Clubs', icon: 'groups' },
+    { href: 'study.html', label: 'Study Tips', short: 'Study', icon: 'auto_stories' },
+    { href: 'events.html', label: 'Events', short: 'Events', icon: 'event' },
+    { href: 'faq.html', label: 'FAQ', short: 'FAQ', icon: 'help' },
   ];
   const KYAN = 'https://kyangoh.wixsite.com/studylyticshub';
   const REPO = 'https://github.com/FandaGong/NBHSwiki';
 
   const current = (location.pathname.split('/').pop() || 'index.html');
+  const icon = name => `<span class="ms" aria-hidden="true">${name}</span>`;
+  const cur = p => (p.href === current ? ' aria-current="page"' : '');
 
-  // ---------- Header & footer ----------
+  // ---------- Navigation rail, top app bar, navigation drawer ----------
   const header = document.getElementById('site-header');
   if (header) {
     header.innerHTML = `
-      <div class="topbar-inner">
-        <a href="index.html" class="brand"><span class="brand-mark">N</span> Normanhurst Wiki</a>
-        <nav id="nav" class="nav" aria-label="Main">
-          ${PAGES.map(p => `<a href="${p.href}"${p.href === current ? ' aria-current="page"' : ''}>${p.label}</a>`).join('')}
-        </nav>
-        <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
-        <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
-      </div>`;
-    const nav = header.querySelector('.nav');
+      <nav class="nav-rail" aria-label="Main">
+        <a class="rail-brand state" href="index.html" aria-label="Normanhurst Wiki home"><span class="brand-mark" aria-hidden="true">N</span></a>
+        ${PAGES.map(p => `<a class="rail-item" href="${p.href}"${cur(p)}><span class="indicator state">${icon(p.icon)}</span>${p.short}</a>`).join('')}
+      </nav>
+      <div class="top-app-bar">
+        <button class="icon-btn state menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-drawer">${icon('menu')}</button>
+        <a class="title" href="index.html"><span class="brand-mark" aria-hidden="true">N</span>Normanhurst Wiki</a>
+        <button class="icon-btn state theme-btn" type="button"></button>
+      </div>
+      <div class="scrim" data-close-drawer></div>
+      <nav class="nav-drawer" id="nav-drawer" aria-label="Main" inert>
+        <div class="drawer-headline">Normanhurst Wiki
+          <button class="icon-btn state" type="button" aria-label="Close navigation" data-close-drawer>${icon('close')}</button>
+        </div>
+        ${PAGES.map(p => `<a class="drawer-item state" href="${p.href}"${cur(p)}>${icon(p.icon)}${p.label}</a>`).join('')}
+      </nav>`;
+
+    const drawer = header.querySelector('.nav-drawer');
+    const scrim = header.querySelector('.scrim');
     const menuBtn = header.querySelector('.menu-btn');
-    menuBtn.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', open);
-      menuBtn.textContent = open ? '✕' : '☰';
-    });
+    const setDrawer = open => {
+      drawer.classList.toggle('open', open);
+      scrim.classList.toggle('open', open);
+      drawer.inert = !open;
+      menuBtn.setAttribute('aria-expanded', String(open));
+      if (open) drawer.querySelector('[aria-current="page"], .drawer-item')?.focus();
+      else if (drawer.contains(document.activeElement) || document.activeElement === document.body) menuBtn.focus();
+    };
+    menuBtn.addEventListener('click', () => setDrawer(true));
+    header.querySelectorAll('[data-close-drawer]').forEach(el => el.addEventListener('click', () => setDrawer(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false); });
+    matchMedia('(min-width: 840px)').addEventListener?.('change', e => { if (e.matches) setDrawer(false); });
+
+    // App bar picks up surface-container when content scrolls under it
+    const bar = header.querySelector('.top-app-bar');
+    const onScroll = () => bar.classList.toggle('scrolled', scrollY > 4);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
   const footer = document.getElementById('site-footer');
@@ -41,7 +66,7 @@
     footer.innerHTML = `
       <div class="wrap">
         <p>Normanhurst Wiki: 100% student-built and student-run. Not an official school website.</p>
-        <p><a href="${REPO}">Suggest an edit on GitHub</a></p>
+        <a class="btn text state" href="${REPO}">${icon('edit_note')}Suggest an edit on GitHub</a>
       </div>`;
   }
 
@@ -51,7 +76,13 @@
   const isDark = () => root.dataset.theme
     ? root.dataset.theme === 'dark'
     : matchMedia('(prefers-color-scheme: dark)').matches;
-  const paintThemeBtn = () => { if (themeBtn) themeBtn.textContent = isDark() ? '☀️' : '🌙'; };
+  const paintThemeBtn = () => {
+    if (!themeBtn) return;
+    const label = isDark() ? 'Switch to light theme' : 'Switch to dark theme';
+    themeBtn.innerHTML = icon(isDark() ? 'light_mode' : 'dark_mode');
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.title = label;
+  };
   paintThemeBtn();
   if (themeBtn) themeBtn.addEventListener('click', () => {
     const next = isDark() ? 'light' : 'dark';
@@ -65,8 +96,15 @@
   document.querySelectorAll('[data-kyan]').forEach(a => { a.href = KYAN; a.target = '_blank'; a.rel = 'noopener'; });
 
   // ---------- Stable ids for searchable items ----------
+  // Text of a node without its Material Symbols ligatures
+  function textOf(node) {
+    if (!node) return '';
+    const c = node.cloneNode(true);
+    c.querySelectorAll('.ms').forEach(i => i.remove());
+    return c.textContent;
+  }
   function titleOf(el) {
-    return (el.dataset.title || el.querySelector('h2, h3, summary')?.textContent || '').trim();
+    return (el.dataset.title || textOf(el.querySelector('h2, h3, summary')) || '').trim();
   }
   function slugify(s) {
     return s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'item';
@@ -119,7 +157,7 @@
             title: titleOf(el),
             page: p.label,
             href: p.href + '#' + el.id,
-            text: (titleOf(el) + ' ' + el.textContent + ' ' + (el.dataset.keywords || '')).toLowerCase().replace(/\s+/g, ' '),
+            text: (titleOf(el) + ' ' + textOf(el) + ' ' + (el.dataset.keywords || '')).toLowerCase().replace(/\s+/g, ' '),
           }));
         } catch (e) { return []; }
       }));
@@ -140,7 +178,7 @@
         .filter(i => words.every(w => i.text.includes(w)))
         .sort((a, b) => (b.title.toLowerCase().includes(q)) - (a.title.toLowerCase().includes(q)));
       results.innerHTML = matches.length
-        ? matches.slice(0, 15).map(m => `<a href="${m.href}">${esc(m.title)}<small>${esc(m.page)}</small></a>`).join('')
+        ? matches.slice(0, 15).map(m => `<a class="state" href="${m.href}">${esc(m.title)}<small>${esc(m.page)}</small></a>`).join('')
         : '<div class="empty">No results found</div>';
       results.hidden = false;
     }
