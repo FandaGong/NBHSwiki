@@ -6,9 +6,7 @@
   <title>Year 11 &amp; 12 · Normanhurst Wiki</title>
   <meta name="description" content="HSC courses at Normanhurst Boys High School, an interactive unit calculator, and links to HSC scaling reports.">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
 </head>
@@ -18,7 +16,6 @@
   <main>
     <section class="hero small">
       <div class="wrap">
-        <p class="eyebrow">Stage 6 · HSC courses</p>
         <h1>Year 11 &amp; 12</h1>
         <p class="lede">You need at least <strong>12 units in Year 11</strong> (including English, plus the fortnightly Wellbeing Period) and at least <strong>10 units in Year 12</strong>. Tap subjects below to plan your pattern.</p>
       </div>
@@ -27,7 +24,6 @@
     <section class="section">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Interactive</p>
           <h2>HSC Unit Calculator &amp; Subject Picker</h2>
           <p class="section-lede">Select subjects to add up your units. The checklist flags NESA pattern-of-study rules as you go.</p>
         </div>
@@ -108,6 +104,18 @@
               </div>
             </article>
 
+            <article class="card faculty" data-search data-title="Languages courses" data-keywords="languages french japanese beginners continuers extension hsc">
+              <h3>Languages</h3>
+              <div class="subjects">
+                <div class="subj"><input type="checkbox" id="fr-beg" data-units="2" data-excl="french"><label for="fr-beg">French Beginners <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="fr-cont" data-units="2" data-excl="french"><label for="fr-cont">French Continuers <span class="u">2u</span></label></div>
+                <div class="subj y12only"><input type="checkbox" id="fr-x" data-units="1" data-req="fr-cont" data-y12><label for="fr-x">French Extension <span class="u">1u</span></label></div>
+                <div class="subj"><input type="checkbox" id="jp-beg" data-units="2" data-excl="japanese"><label for="jp-beg">Japanese Beginners <span class="u">2u</span></label></div>
+                <div class="subj"><input type="checkbox" id="jp-cont" data-units="2" data-excl="japanese"><label for="jp-cont">Japanese Continuers <span class="u">2u</span></label></div>
+                <div class="subj y12only"><input type="checkbox" id="jp-x" data-units="1" data-req="jp-cont" data-y12><label for="jp-x">Japanese Extension <span class="u">1u</span></label></div>
+              </div>
+            </article>
+
             <article class="card faculty" data-search data-title="PDHPE courses" data-keywords="cafs pe health">
               <h3>PDHPE</h3>
               <div class="subjects">
@@ -134,9 +142,8 @@
     <section class="section alt">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Scaling</p>
           <h2>HSC scaling graphs &amp; reports</h2>
-          <p class="section-lede">Scaling adjusts HSC marks so courses can be compared fairly when calculating your ATAR. Extension courses only scale well if you perform well in them — a strong mark in Advanced beats struggling in Extension.</p>
+          <p class="section-lede">Scaling adjusts HSC marks so courses can be compared fairly when calculating your ATAR. Extension courses only scale well if you perform well in them. A strong mark in Advanced beats struggling in Extension.</p>
         </div>
         <div class="links-list">
           <div class="card link-row" data-search data-title="UAC Scaling Report 2025" data-keywords="scaling graphs atar">

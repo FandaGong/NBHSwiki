@@ -6,9 +6,7 @@
   <title>Normanhurst Wiki</title>
   <meta name="description" content="A student-made wiki for Normanhurst Boys High School: subjects, electives, clubs, sport, study tips, events and FAQs.">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
 </head>
@@ -18,11 +16,10 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <p class="eyebrow">Normanhurst Boys High School</p>
         <h1>The student guide to everything at Normanhurst.</h1>
-        <p class="lede">Subjects, electives, clubs, sport, study tips and events — all in one place, written by students for students.</p>
+        <p class="lede">Subjects, electives, clubs, sport, study tips and events, all in one place, written by students for students.</p>
         <div class="search">
-          <input id="search" type="search" placeholder="Search the wiki — try “robotics”, “Ext 1” or “Duke of Ed”" aria-label="Search the wiki" autocomplete="off">
+          <input id="search" type="search" placeholder="Search the wiki, try “robotics”, “Ext 1” or “Duke of Ed”" aria-label="Search the wiki" autocomplete="off">
           <div id="search-results" class="search-results" hidden></div>
         </div>
       </div>
@@ -44,7 +41,6 @@
     <section class="section alt">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Quick reference</p>
           <h2>School at a glance</h2>
         </div>
         <div class="quickref">
@@ -57,9 +53,9 @@
               <div class="stat"><strong>7–12</strong><span>Years</span></div>
               <div class="stat"><strong>Selective</strong><span>Public high school</span></div>
             </div>
-            <span class="eyebrow">School motto</span>
+            <span class="label">School motto</span>
             <p class="motto">Know Thyself</p>
-            <span class="eyebrow" style="display:block;margin-top:1rem">Core values</span>
+            <span class="label" style="margin-top:1rem">Core values</span>
             <ul class="chips">
               <li>Integrity</li><li>Responsibility</li><li>Ethical conduct</li><li>Respect</li><li>Curiosity</li><li>Leadership</li><li>Camaraderie</li>
             </ul>
@@ -93,10 +89,10 @@
                 <tr data-start="642" data-end="662" class="break"><td>Recess</td><td>10:42 – 11:02 am</td></tr>
                 <tr data-start="662" data-end="710"><td>Period 4</td><td>11:02 – 11:50 am</td></tr>
                 <tr data-start="710" data-end="750" class="break"><td>Lunch</td><td>11:50 am – 12:30 pm</td></tr>
-                <tr data-start="750" data-end="900" data-note="It’s sport afternoon — check the Teams timetable for your sport’s times."><td>Sport</td><td>From 12:30 pm</td></tr>
+                <tr data-start="750" data-end="900" data-note="It’s sport afternoon. Check the Teams timetable for your sport’s times."><td>Sport</td><td>From 12:30 pm</td></tr>
               </tbody>
             </table>
-            <p class="bell-status muted" style="font-size:.85rem">⚽ Wednesday is sport day — certain sports leave early, so check the Teams timetable.</p>
+            <p class="bell-status muted" style="font-size:.85rem">⚽ Wednesday is sport day. Certain sports leave early, so check the Teams timetable.</p>
             <p class="bell-status" id="bell-status"></p>
           </article>
         </div>

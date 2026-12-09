@@ -6,9 +6,7 @@
   <title>Events · Normanhurst Wiki</title>
   <meta name="description" content="Normanhurst Boys High School events term by term: carnivals, SRC fundraisers, prefect induction, grounds day and more.">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
 </head>
@@ -18,52 +16,55 @@
   <main>
     <section class="hero small">
       <div class="wrap">
-        <p class="eyebrow">What’s on</p>
         <h1>School Events &amp; Calendar</h1>
-        <p class="lede">Major community events, leadership days and school service initiatives — term by term.</p>
+        <p class="lede">Major community events, leadership days and school service initiatives, term by term.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
+        <div class="card link-row" data-search data-title="School calendar" data-keywords="calendar dates events assessments" style="margin-bottom:1.5rem">
+          <div><h2>📅 Official school calendar</h2><p class="muted">Exact dates for upcoming events, assessments and school days, from the Normanhurst Boys website.</p></div>
+          <a class="text-link" href="https://calendar.google.com/calendar/embed?src=dmjtmh7u1fbfpui2g691poovhe6emlsi%40import.calendar.google.com&amp;ctz=Australia%2FSydney" target="_blank" rel="noopener">Open calendar →</a>
+        </div>
         <div class="timeline">
           <article class="card event" data-search data-title="Term 1 events" data-keywords="swimming carnival year 7 welcome peer support">
             <span class="tag">Term 1</span>
-            <h3>🏊 Swimming Carnival &amp; Year 7 Welcome</h3>
+            <h2>🏊 Swimming Carnival &amp; Year 7 Welcome</h2>
             <ul>
-              <li><strong>Swimming Carnival</strong> — whole-school House competition.</li>
-              <li><strong>Year 7 Welcome</strong> — peer support induction for incoming Year 7 students.</li>
+              <li><strong>Swimming Carnival</strong>: whole-school House competition.</li>
+              <li><strong>Year 7 Welcome</strong>: peer support induction for incoming Year 7 students.</li>
             </ul>
           </article>
           <article class="card event" data-search data-title="Term 2 events" data-keywords="athletics cross country harmony day carnival">
             <span class="tag">Term 2</span>
-            <h3>🏃 Athletics &amp; Cross Country Carnivals + Harmony Day</h3>
+            <h2>🏃 Athletics &amp; Cross Country Carnivals + Harmony Day</h2>
             <ul>
-              <li><strong>Athletics &amp; Cross Country Carnivals</strong> — House spirit competitions.</li>
-              <li><strong>Harmony Day</strong> — cultural celebrations across the school community.</li>
+              <li><strong>Athletics &amp; Cross Country Carnivals</strong>: House spirit competitions.</li>
+              <li><strong>Harmony Day</strong>: cultural celebrations across the school community.</li>
             </ul>
           </article>
           <article class="card event" data-search data-title="Term 3 events" data-keywords="prefect induction spirit week creative arts showcase pdm visual arts exhibition mental health">
             <span class="tag">Term 3</span>
-            <h3>🎖️ Prefect Induction, Spirit Week &amp; Creative Arts Showcase</h3>
+            <h2>🎖️ Prefect Induction, Spirit Week &amp; Creative Arts Showcase</h2>
             <ul>
-              <li><strong>Prefect Induction</strong> — formal induction of the 20 senior Prefects.</li>
-              <li><strong>Spirit Week</strong> — mental health awareness initiatives and school spirit.</li>
-              <li><strong>Creative Arts Showcase</strong> — the annual PDM &amp; Visual Arts Exhibition, a gallery evening displaying student major works, photography series and digital media projects.</li>
+              <li><strong>Prefect Induction</strong>: formal induction of the 20 senior Prefects.</li>
+              <li><strong>Spirit Week</strong>: mental health awareness initiatives and school spirit.</li>
+              <li><strong>Creative Arts Showcase</strong>: the annual PDM &amp; Visual Arts Exhibition, a gallery evening displaying student major works, photography series and digital media projects.</li>
             </ul>
           </article>
           <article class="card event" data-search data-title="Term 4 events" data-keywords="src fundraisers jeans for genes grounds working bee orientation presentation night hornsby rsl mufti">
             <span class="tag">Term 4</span>
-            <h3>🌿 SRC Fundraisers, Grounds Working Bee &amp; Presentation Night</h3>
+            <h2>🌿 SRC Fundraisers, Grounds Working Bee &amp; Presentation Night</h2>
             <ul>
-              <li><strong>SRC Fundraisers</strong> — thematic mufti days, bake sales and charity drives (like Jeans for Genes Day).</li>
-              <li><strong>Grounds Working Bee Day</strong> — students, parents and staff landscape, plant native gardens and refresh the campus.</li>
-              <li><strong>Year 7 Orientation Day</strong> — welcoming next year’s Year 7s.</li>
-              <li><strong>Presentation Night</strong> — the annual awards night at Hornsby RSL.</li>
+              <li><strong>SRC Fundraisers</strong>: thematic mufti days, bake sales and charity drives (like Jeans for Genes Day).</li>
+              <li><strong>Grounds Working Bee Day</strong>: students, parents and staff landscape, plant native gardens and refresh the campus.</li>
+              <li><strong>Year 7 Orientation Day</strong>: welcoming next year’s Year 7s.</li>
+              <li><strong>Presentation Night</strong>: the annual awards night at Hornsby RSL.</li>
             </ul>
           </article>
         </div>
-        <p class="note" style="margin-top:1.5rem">Exact dates change each year — always check Sentral/Teams notices and the official school calendar.</p>
+        <p class="note" style="margin-top:1.5rem">Exact dates change each year. Always check Sentral/Teams notices and the <a class="text-link" href="https://calendar.google.com/calendar/embed?src=dmjtmh7u1fbfpui2g691poovhe6emlsi%40import.calendar.google.com&amp;ctz=Australia%2FSydney" target="_blank" rel="noopener">official school calendar</a>.</p>
       </div>
     </section>
   </main>

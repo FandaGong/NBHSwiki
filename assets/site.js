@@ -40,7 +40,7 @@
     footer.className = 'footer';
     footer.innerHTML = `
       <div class="wrap">
-        <p>Normanhurst Wiki — 100% student-built and student-run. Not an official school website.</p>
+        <p>Normanhurst Wiki: 100% student-built and student-run. Not an official school website.</p>
         <p><a href="${REPO}">Suggest an edit on GitHub</a></p>
       </div>`;
   }
@@ -66,7 +66,7 @@
 
   // ---------- Stable ids for searchable items ----------
   function titleOf(el) {
-    return (el.dataset.title || el.querySelector('h3, summary')?.textContent || '').trim();
+    return (el.dataset.title || el.querySelector('h2, h3, summary')?.textContent || '').trim();
   }
   function slugify(s) {
     return s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'item';
@@ -172,7 +172,7 @@
       const mins = (+parts.hour) * 60 + (+parts.minute);
       const day = parts.weekday;
       document.querySelectorAll('.bells tr.now').forEach(r => r.classList.remove('now'));
-      if (day === 'Sat' || day === 'Sun') { status.textContent = 'It’s the weekend — enjoy the break!'; return; }
+      if (day === 'Sat' || day === 'Sun') { status.textContent = 'It’s the weekend. Enjoy the break!'; return; }
       const rows = [...bellTables[day === 'Wed' ? 'wed' : 'regular'].querySelectorAll('tbody tr')];
       const row = rows.find(r => mins >= +r.dataset.start && mins < +r.dataset.end);
       if (row) {
