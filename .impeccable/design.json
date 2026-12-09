@@ -1,0 +1,712 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T10:16:37+00:00",
+  "title": "Design System: Normanhurst Wiki",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Normanhurst Red",
+        "canonical": "#91000a",
+        "darkValue": "#ffb4ab",
+        "tonalRamp": [
+          "#410002",
+          "#690005",
+          "#91000a",
+          "#b71c1c",
+          "#b91d1d",
+          "#ffb4ab",
+          "#ffcac4",
+          "#ffdad6"
+        ]
+      },
+      "primary-container": {
+        "role": "primary",
+        "displayName": "Red 900 Container (seed)",
+        "canonical": "#b71c1c",
+        "darkValue": "#b71c1c",
+        "tonalRamp": [
+          "#410002",
+          "#690005",
+          "#91000a",
+          "#b71c1c",
+          "#b91d1d",
+          "#ffb4ab",
+          "#ffcac4",
+          "#ffdad6"
+        ]
+      },
+      "on-primary-container": {
+        "role": "primary",
+        "displayName": "On Red 900 Container",
+        "canonical": "#ffcac4",
+        "darkValue": "#ffcac4",
+        "tonalRamp": [
+          "#410002",
+          "#690005",
+          "#91000a",
+          "#b71c1c",
+          "#b91d1d",
+          "#ffb4ab",
+          "#ffcac4",
+          "#ffdad6"
+        ]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Warm Ash",
+        "canonical": "#685b5a",
+        "darkValue": "#d4c3c0",
+        "tonalRamp": [
+          "#231918",
+          "#392e2d",
+          "#504443",
+          "#685b5a",
+          "#9b8e8c",
+          "#d4c3c0",
+          "#f1dedc",
+          "#fff8f7"
+        ]
+      },
+      "secondary-container": {
+        "role": "secondary",
+        "displayName": "Blush Grey Container",
+        "canonical": "#f1dedc",
+        "darkValue": "#504443",
+        "tonalRamp": [
+          "#231918",
+          "#392e2d",
+          "#504443",
+          "#685b5a",
+          "#9b8e8c",
+          "#d4c3c0",
+          "#f1dedc",
+          "#fff8f7"
+        ]
+      },
+      "on-secondary-container": {
+        "role": "secondary",
+        "displayName": "On Blush Grey (tone 10 / 90 override)",
+        "canonical": "#231918",
+        "darkValue": "#f1dedc",
+        "tonalRamp": [
+          "#231918",
+          "#392e2d",
+          "#504443",
+          "#685b5a",
+          "#9b8e8c",
+          "#d4c3c0",
+          "#f1dedc",
+          "#fff8f7"
+        ]
+      },
+      "tertiary": {
+        "role": "tertiary",
+        "displayName": "Deep Harbour Blue (generated, unused)",
+        "canonical": "#00487d",
+        "darkValue": "#a0caff",
+        "tonalRamp": [
+          "#001c38",
+          "#003259",
+          "#00487d",
+          "#1f60a0",
+          "#4a7fbf",
+          "#a0caff",
+          "#d2e4ff",
+          "#ecf1ff"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#fff8f7",
+        "darkValue": "#161312",
+        "tonalRamp": [
+          "#100d0d",
+          "#1e1b1a",
+          "#332f2f",
+          "#4e4443",
+          "#807473",
+          "#d2c3c1",
+          "#efe6e5",
+          "#fff8f7"
+        ]
+      },
+      "surface-container-low": {
+        "role": "neutral",
+        "displayName": "Surface Container Low",
+        "canonical": "#faf2f0",
+        "darkValue": "#1e1b1a",
+        "tonalRamp": [
+          "#100d0d",
+          "#1e1b1a",
+          "#332f2f",
+          "#4e4443",
+          "#807473",
+          "#d2c3c1",
+          "#efe6e5",
+          "#fff8f7"
+        ]
+      },
+      "surface-container": {
+        "role": "neutral",
+        "displayName": "Surface Container",
+        "canonical": "#f4eceb",
+        "darkValue": "#221f1e",
+        "tonalRamp": [
+          "#100d0d",
+          "#1e1b1a",
+          "#332f2f",
+          "#4e4443",
+          "#807473",
+          "#d2c3c1",
+          "#efe6e5",
+          "#fff8f7"
+        ]
+      },
+      "surface-container-high": {
+        "role": "neutral",
+        "displayName": "Surface Container High",
+        "canonical": "#efe6e5",
+        "darkValue": "#2d2929",
+        "tonalRamp": [
+          "#100d0d",
+          "#1e1b1a",
+          "#332f2f",
+          "#4e4443",
+          "#807473",
+          "#d2c3c1",
+          "#efe6e5",
+          "#fff8f7"
+        ]
+      },
+      "surface-container-highest": {
+        "role": "neutral",
+        "displayName": "Surface Container Highest",
+        "canonical": "#e9e1df",
+        "darkValue": "#383433",
+        "tonalRamp": [
+          "#100d0d",
+          "#1e1b1a",
+          "#332f2f",
+          "#4e4443",
+          "#807473",
+          "#d2c3c1",
+          "#efe6e5",
+          "#fff8f7"
+        ]
+      },
+      "on-surface": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1e1b1a",
+        "darkValue": "#e9e1df",
+        "tonalRamp": [
+          "#100d0d",
+          "#1e1b1a",
+          "#332f2f",
+          "#4e4443",
+          "#807473",
+          "#d2c3c1",
+          "#efe6e5",
+          "#fff8f7"
+        ]
+      },
+      "on-surface-variant": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#4e4443",
+        "darkValue": "#d2c3c1",
+        "tonalRamp": [
+          "#100d0d",
+          "#1e1b1a",
+          "#332f2f",
+          "#4e4443",
+          "#807473",
+          "#d2c3c1",
+          "#efe6e5",
+          "#fff8f7"
+        ]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Outline",
+        "canonical": "#807473",
+        "darkValue": "#9b8e8c",
+        "tonalRamp": [
+          "#100d0d",
+          "#1e1b1a",
+          "#332f2f",
+          "#4e4443",
+          "#807473",
+          "#d2c3c1",
+          "#efe6e5",
+          "#fff8f7"
+        ]
+      },
+      "outline-variant": {
+        "role": "neutral",
+        "displayName": "Outline Variant",
+        "canonical": "#d2c3c1",
+        "darkValue": "#4e4443",
+        "tonalRamp": [
+          "#100d0d",
+          "#1e1b1a",
+          "#332f2f",
+          "#4e4443",
+          "#807473",
+          "#d2c3c1",
+          "#efe6e5",
+          "#fff8f7"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Error",
+        "canonical": "#ba1a1a",
+        "darkValue": "#ffb4ab",
+        "tonalRamp": [
+          "#410002",
+          "#690005",
+          "#93000a",
+          "#ba1a1a",
+          "#de3730",
+          "#ffb4ab",
+          "#ffdad6",
+          "#fffbff"
+        ]
+      },
+      "success": {
+        "role": "custom",
+        "displayName": "Success (harmonised)",
+        "canonical": "#426900",
+        "darkValue": "#a7d567",
+        "tonalRamp": [
+          "#112000",
+          "#203600",
+          "#314f00",
+          "#426900",
+          "#5a8a1a",
+          "#a7d567",
+          "#c2f280",
+          "#eaffd0"
+        ]
+      },
+      "warning": {
+        "role": "custom",
+        "displayName": "Warning (harmonised)",
+        "canonical": "#914c00",
+        "darkValue": "#ffb77f",
+        "tonalRamp": [
+          "#2f1500",
+          "#4d2700",
+          "#6e3900",
+          "#914c00",
+          "#b46200",
+          "#ffb77f",
+          "#ffdcc3",
+          "#fff8f5"
+        ]
+      }
+    },
+    "colorGeneration": {
+      "tool": "@material/material-color-utilities 0.3.0",
+      "seed": "#B71C1C",
+      "scheme": "SchemeFidelity (primary, tertiary)",
+      "overrides": {
+        "secondaryPalette": "seed hue, chroma 6",
+        "neutralPalette": "chroma 2",
+        "neutralVariantPalette": "chroma 5",
+        "onSecondaryContainer": "tone 10 light, tone 90 dark"
+      },
+      "customColors": [
+        "success",
+        "warning"
+      ],
+      "customColorsHarmonised": true
+    },
+    "darkScheme": {
+      "primary": "#ffb4ab",
+      "on-primary": "#690005",
+      "primary-container": "#b71c1c",
+      "on-primary-container": "#ffcac4",
+      "secondary": "#d4c3c0",
+      "on-secondary": "#392e2d",
+      "secondary-container": "#504443",
+      "on-secondary-container": "#f1dedc",
+      "tertiary": "#a0caff",
+      "on-tertiary": "#003259",
+      "error": "#ffb4ab",
+      "on-error": "#690005",
+      "error-container": "#93000a",
+      "on-error-container": "#ffdad6",
+      "surface": "#161312",
+      "on-surface": "#e9e1df",
+      "on-surface-variant": "#d2c3c1",
+      "surface-container-lowest": "#100d0d",
+      "surface-container-low": "#1e1b1a",
+      "surface-container": "#221f1e",
+      "surface-container-high": "#2d2929",
+      "surface-container-highest": "#383433",
+      "outline": "#9b8e8c",
+      "outline-variant": "#4e4443",
+      "inverse-surface": "#e9e1df",
+      "inverse-on-surface": "#332f2f",
+      "inverse-primary": "#b91d1d",
+      "success": "#a7d567",
+      "success-container": "#314f00",
+      "on-success-container": "#c2f280",
+      "warning": "#ffb77f",
+      "warning-container": "#6e3900",
+      "on-warning-container": "#ffdcc3"
+    },
+    "themeSwitching": "Follows prefers-color-scheme; data-theme=\"light\"|\"dark\" on <html> overrides it and is stored in localStorage under 'theme'.",
+    "typographyMeta": {
+      "display-large": {
+        "displayName": "Display large",
+        "purpose": "HSC unit count only."
+      },
+      "display-small": {
+        "displayName": "Display small",
+        "purpose": "The single h1 per page; clamps up to display-medium."
+      },
+      "headline-medium": {
+        "displayName": "Headline medium",
+        "purpose": "Section h2."
+      },
+      "headline-small": {
+        "displayName": "Headline small",
+        "purpose": "FAQ and club group titles."
+      },
+      "title-large": {
+        "displayName": "Title large",
+        "purpose": "Card titles, app bar title, feature card title."
+      },
+      "title-medium": {
+        "displayName": "Title medium",
+        "purpose": "Expansion panel headers, sub-heads."
+      },
+      "body-large": {
+        "displayName": "Body large",
+        "purpose": "Body copy and ledes."
+      },
+      "body-medium": {
+        "displayName": "Body medium",
+        "purpose": "Notes, supporting text, tables, footer."
+      },
+      "label-large": {
+        "displayName": "Label large",
+        "purpose": "Buttons, chips, drawer items, in-card field labels."
+      },
+      "label-medium": {
+        "displayName": "Label medium",
+        "purpose": "Navigation rail labels."
+      },
+      "label-small": {
+        "displayName": "Label small",
+        "purpose": "Unit pills and the Now pill."
+      },
+      "icon": {
+        "displayName": "Material Symbols Rounded",
+        "purpose": "Self-hosted subset; outlined at rest. Add icons by re-fetching the subset with the name in icon_names."
+      },
+      "icon-active": {
+        "displayName": "Material Symbols Rounded, filled",
+        "purpose": "Active rail and drawer destination."
+      }
+    },
+    "fonts": [
+      {
+        "family": "Roboto Flex",
+        "files": [
+          "assets/fonts/roboto-flex-latin.woff2",
+          "assets/fonts/roboto-flex-latin-ext.woff2"
+        ],
+        "weightAxis": "100 1000"
+      },
+      {
+        "family": "Material Symbols Rounded",
+        "files": [
+          "assets/fonts/material-symbols-rounded-subset.woff2"
+        ],
+        "note": "Subset to the icons in use; adding an icon requires re-fetching with the name added to icon_names."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "elevation-1",
+        "value": "0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15)",
+        "purpose": "Open navigation drawer, focused search bar, filled-button hover."
+      },
+      {
+        "name": "elevation-2",
+        "value": "0 1px 2px rgba(0,0,0,.3), 0 2px 6px 2px rgba(0,0,0,.15)",
+        "purpose": "Search results menu."
+      },
+      {
+        "name": "elevation-3",
+        "value": "0 1px 3px rgba(0,0,0,.3), 0 4px 8px 3px rgba(0,0,0,.15)",
+        "purpose": "Reserved for dialogs and menus; unused today."
+      }
+    ],
+    "stateLayers": [
+      {
+        "name": "hover",
+        "value": ".08"
+      },
+      {
+        "name": "focus",
+        "value": ".10"
+      },
+      {
+        "name": "pressed",
+        "value": ".10"
+      },
+      {
+        "name": "focus-ring",
+        "value": "3px solid var(--md-sys-color-secondary), offset 2px"
+      },
+      {
+        "name": "scrim",
+        "value": "scrim at .32"
+      }
+    ],
+    "motion": [
+      {
+        "name": "emphasized",
+        "value": "cubic-bezier(.2, 0, 0, 1)",
+        "purpose": "Default for state layers, indicators, chevron rotation, progress."
+      },
+      {
+        "name": "emphasized-decelerate",
+        "value": "cubic-bezier(.05, .7, .1, 1)",
+        "purpose": "Drawer entering (with long)."
+      },
+      {
+        "name": "emphasized-accelerate",
+        "value": "cubic-bezier(.3, 0, .8, .15)",
+        "purpose": "Drawer leaving (with short)."
+      },
+      {
+        "name": "short",
+        "value": "200ms",
+        "purpose": "State layers, app bar tint, scrim, drawer exit."
+      },
+      {
+        "name": "medium",
+        "value": "300ms",
+        "purpose": "Expansion chevron rotation."
+      },
+      {
+        "name": "long",
+        "value": "500ms",
+        "purpose": "Drawer entry, progress fill."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all transitions and animations 0s; smooth scroll off",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "0-599px"
+      },
+      {
+        "name": "medium",
+        "value": "600px"
+      },
+      {
+        "name": "expanded",
+        "value": "840px",
+        "purpose": "Rail replaces drawer; two-column lists and quick reference."
+      },
+      {
+        "name": "calculator-split",
+        "value": "1024px"
+      },
+      {
+        "name": "coarse-pointer",
+        "value": "(pointer: coarse)",
+        "purpose": "Chips to 40px, segmented buttons to 48px."
+      }
+    ],
+    "layout": {
+      "contentMax": "1120px",
+      "gutters": {
+        "compact": "16px",
+        "medium+": "24px"
+      },
+      "railWidth": "80px",
+      "appBarHeight": "64px"
+    },
+    "detectorSuppressions": [
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "reason": "User chose Roboto Flex for the Material 3 redesign."
+      },
+      {
+        "rule": "cream-palette",
+        "files": [
+          "*.html"
+        ],
+        "reason": "#fff8f7 is the surface tone material-color-utilities generated from the #B71C1C seed."
+      },
+      {
+        "rule": "cramped-padding",
+        "files": [
+          "index.html",
+          "study.html"
+        ],
+        "reason": "False positives: 40-48px icon containers and the 56px search bar centre content with grid/flex alignment."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Filled Button",
+      "kind": "button",
+      "refersTo": "button-filled",
+      "description": "Highest-emphasis action; pill, 40px, lifts to level 1 on hover.",
+      "html": "<button class=\"ds-btn\">Open the study hub</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 24px;border:0;border-radius:999px;background:var(--md-sys-color-primary,#91000a);color:var(--md-sys-color-on-primary,#fff);font:500 .875rem/1.25rem 'Roboto Flex',Roboto,system-ui,sans-serif;letter-spacing:.00625rem;cursor:pointer;position:relative;isolation:isolate;transition:box-shadow 200ms cubic-bezier(.2,0,0,1)}.ds-btn::before{content:'';position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;z-index:-1;transition:opacity 200ms cubic-bezier(.2,0,0,1)}.ds-btn:hover{box-shadow:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15)}.ds-btn:hover::before{opacity:.08}.ds-btn:focus-visible{outline:3px solid var(--md-sys-color-secondary,#685b5a);outline-offset:2px}.ds-btn:focus-visible::before,.ds-btn:active::before{opacity:.10}"
+    },
+    {
+      "name": "Tonal Button",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "Secondary emphasis on secondary-container.",
+      "html": "<button class=\"ds-btn-tonal\">Reset</button>",
+      "css": ".ds-btn-tonal{display:inline-flex;align-items:center;height:40px;padding:0 24px;border:0;border-radius:999px;background:var(--md-sys-color-secondary-container,#f1dedc);color:var(--md-sys-color-on-secondary-container,#231918);font:500 .875rem/1.25rem 'Roboto Flex',Roboto,system-ui,sans-serif;letter-spacing:.00625rem;cursor:pointer;position:relative;isolation:isolate}.ds-btn-tonal::before{content:'';position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;z-index:-1;transition:opacity 200ms cubic-bezier(.2,0,0,1)}.ds-btn-tonal:hover::before{opacity:.08}.ds-btn-tonal:focus-visible{outline:3px solid var(--md-sys-color-secondary,#685b5a);outline-offset:2px}.ds-btn-tonal:active::before{opacity:.10}"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "button-outlined",
+      "description": "Medium emphasis; 1px outline, primary label.",
+      "html": "<button class=\"ds-btn-outlined\">See all clubs</button>",
+      "css": ".ds-btn-outlined{display:inline-flex;align-items:center;height:40px;padding:0 24px;border:1px solid var(--md-sys-color-outline,#807473);border-radius:999px;background:transparent;color:var(--md-sys-color-primary,#91000a);font:500 .875rem/1.25rem 'Roboto Flex',Roboto,system-ui,sans-serif;letter-spacing:.00625rem;cursor:pointer;position:relative;isolation:isolate}.ds-btn-outlined::before{content:'';position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;z-index:-1;transition:opacity 200ms cubic-bezier(.2,0,0,1)}.ds-btn-outlined:hover::before{opacity:.08}.ds-btn-outlined:focus-visible{outline:3px solid var(--md-sys-color-secondary,#685b5a);outline-offset:2px}"
+    },
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Lowest emphasis; card links and footer links.",
+      "html": "<button class=\"ds-btn-text\">Read more</button>",
+      "css": ".ds-btn-text{display:inline-flex;align-items:center;height:40px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--md-sys-color-primary,#91000a);font:500 .875rem/1.25rem 'Roboto Flex',Roboto,system-ui,sans-serif;letter-spacing:.00625rem;cursor:pointer;position:relative;isolation:isolate}.ds-btn-text::before{content:'';position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;z-index:-1;transition:opacity 200ms cubic-bezier(.2,0,0,1)}.ds-btn-text:hover::before{opacity:.08}.ds-btn-text:focus-visible{outline:3px solid var(--md-sys-color-secondary,#685b5a);outline-offset:2px}"
+    },
+    {
+      "name": "Search Bar",
+      "kind": "input",
+      "refersTo": "search-bar",
+      "description": "Home page primary action: 56px pill on surface-container-high.",
+      "html": "<label class=\"ds-search\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M9.5 3a6.5 6.5 0 0 1 5.2 10.4l5.4 5.4-1.4 1.4-5.4-5.4A6.5 6.5 0 1 1 9.5 3m0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9\"/></svg><input type=\"search\" placeholder=\"Search the wiki\"></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:16px;height:56px;padding:0 16px;max-width:720px;border-radius:28px;background:var(--md-sys-color-surface-container-high,#efe6e5);color:var(--md-sys-color-on-surface-variant,#4e4443);transition:box-shadow 200ms cubic-bezier(.2,0,0,1)}.ds-search input{flex:1;min-width:0;height:100%;border:0;background:transparent;outline:none;font:400 1rem/1.5rem 'Roboto Flex',Roboto,system-ui,sans-serif;letter-spacing:.03125rem;color:var(--md-sys-color-on-surface,#1e1b1a)}.ds-search input::placeholder{color:var(--md-sys-color-on-surface-variant,#4e4443);opacity:1}.ds-search:focus-within{box-shadow:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15);outline:3px solid var(--md-sys-color-secondary,#685b5a);outline-offset:2px}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Outlined 32px chip; selected fills secondary-container and shows a leading check.",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-chip\" aria-pressed=\"false\">Lunchtime</button><button class=\"ds-chip\" aria-pressed=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z\"/></svg>After school</button></div>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 16px;border:1px solid var(--md-sys-color-outline-variant,#d2c3c1);border-radius:8px;background:transparent;color:var(--md-sys-color-on-surface-variant,#4e4443);font:500 .875rem/1.25rem 'Roboto Flex',Roboto,system-ui,sans-serif;letter-spacing:.00625rem;cursor:pointer;position:relative;isolation:isolate}.ds-chip::before{content:'';position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;z-index:-1;transition:opacity 200ms cubic-bezier(.2,0,0,1)}.ds-chip:hover::before{opacity:.08}.ds-chip:focus-visible{outline:3px solid var(--md-sys-color-secondary,#685b5a);outline-offset:2px}.ds-chip[aria-pressed=true]{background:var(--md-sys-color-secondary-container,#f1dedc);color:var(--md-sys-color-on-secondary-container,#231918);border-color:transparent;padding-left:8px}"
+    },
+    {
+      "name": "Outlined Card",
+      "kind": "card",
+      "refersTo": "card-outlined",
+      "description": "Default content container: 12px corners, outline-variant border, title-large heading with primary leading icon.",
+      "html": "<article class=\"ds-card\"><h3><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z\"/></svg>Commerce</h3><p><span class=\"ds-label\">What’s inside</span>Personal finance, law and running a small business.</p></article>",
+      "css": ".ds-card{max-width:360px;padding:20px;border:1px solid var(--md-sys-color-outline-variant,#d2c3c1);border-radius:12px;background:var(--md-sys-color-surface,#fff8f7);color:var(--md-sys-color-on-surface,#1e1b1a);font-family:'Roboto Flex',Roboto,system-ui,sans-serif}.ds-card h3{margin:0 0 12px;display:flex;gap:12px;align-items:flex-start;font:400 1.375rem/1.75rem inherit}.ds-card h3 svg{color:var(--md-sys-color-primary,#91000a);margin-top:2px;flex:none}.ds-card p{margin:0;color:var(--md-sys-color-on-surface-variant,#4e4443);font-size:1rem;line-height:1.5rem}.ds-label{display:block;font-weight:500;font-size:.875rem;line-height:1.25rem;letter-spacing:.00625rem;color:var(--md-sys-color-primary,#91000a)}"
+    },
+    {
+      "name": "Navigation Rail",
+      "kind": "nav",
+      "refersTo": "nav-rail",
+      "description": "80px rail at 840px and up; active destination gets a secondary-container pill indicator and a filled icon.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-rail-item\" aria-current=\"page\" href=\"#\"><span class=\"ds-ind\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M4 21V9l8-6 8 6v12h-6v-7h-4v7z\"/></svg></span>Home</a><a class=\"ds-rail-item\" href=\"#\"><span class=\"ds-ind\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M3 19v-1c0-2 3-3 6-3s6 1 6 3v1M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6m8 4c2 0 4 1 4 3v1M15 5a3 3 0 0 1 0 6\"/></svg></span>Clubs</a></nav>",
+      "css": ".ds-rail{display:flex;flex-direction:column;align-items:center;gap:12px;width:80px;padding:12px 0;background:var(--md-sys-color-surface,#fff8f7)}.ds-rail-item{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;text-decoration:none;color:var(--md-sys-color-on-surface-variant,#4e4443);font:500 .75rem/1rem 'Roboto Flex',Roboto,system-ui,sans-serif;letter-spacing:.03125rem}.ds-ind{width:56px;height:32px;border-radius:999px;display:grid;place-items:center;position:relative;isolation:isolate;transition:background-color 200ms cubic-bezier(.2,0,0,1)}.ds-ind::before{content:'';position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;z-index:-1}.ds-rail-item:hover .ds-ind::before{opacity:.08}.ds-rail-item:focus-visible{outline:none}.ds-rail-item:focus-visible .ds-ind{outline:3px solid var(--md-sys-color-secondary,#685b5a);outline-offset:2px}.ds-rail-item[aria-current=page]{color:var(--md-sys-color-on-surface,#1e1b1a);font-weight:700}.ds-rail-item[aria-current=page] .ds-ind{background:var(--md-sys-color-secondary-container,#f1dedc);color:var(--md-sys-color-on-secondary-container,#231918)}"
+    },
+    {
+      "name": "Two-line Destination List",
+      "kind": "custom",
+      "refersTo": "list-item-two-line",
+      "description": "Home destination list: 72px rows, 40px primary-container avatar, trailing chevron.",
+      "html": "<ul class=\"ds-list\"><li><a class=\"ds-li\" href=\"#\"><span class=\"ds-av\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M12 3 1 9l11 6 9-4.9V17h2V9z\"/></svg></span><span class=\"ds-tx\"><strong>Year 11 &amp; 12</strong><span>HSC courses and the unit calculator</span></span><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"m10 6-1.4 1.4 4.6 4.6-4.6 4.6L10 18l6-6z\"/></svg></a></li></ul>",
+      "css": ".ds-list{list-style:none;margin:0;padding:8px 0;max-width:480px;border-radius:16px;background:var(--md-sys-color-surface-container-low,#faf2f0);font-family:'Roboto Flex',Roboto,system-ui,sans-serif}.ds-li{display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 24px 12px 16px;border-radius:12px;text-decoration:none;color:var(--md-sys-color-on-surface,#1e1b1a);position:relative;isolation:isolate}.ds-li::before{content:'';position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;z-index:-1;transition:opacity 200ms cubic-bezier(.2,0,0,1)}.ds-li:hover::before{opacity:.08}.ds-li:focus-visible{outline:3px solid var(--md-sys-color-secondary,#685b5a);outline-offset:2px}.ds-li>svg{color:var(--md-sys-color-on-surface-variant,#4e4443)}.ds-av{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;flex:none;background:var(--md-sys-color-primary-container,#b71c1c);color:var(--md-sys-color-on-primary-container,#ffcac4)}.ds-tx{flex:1;display:flex;flex-direction:column}.ds-tx strong{font-weight:400;font-size:1rem;line-height:1.5rem;letter-spacing:.03125rem}.ds-tx span{color:var(--md-sys-color-on-surface-variant,#4e4443);font-size:.875rem;line-height:1.25rem;letter-spacing:.015625rem}"
+    },
+    {
+      "name": "Note",
+      "kind": "card",
+      "refersTo": "note",
+      "description": "Filled surface-container-high card with a leading primary icon.",
+      "html": "<div class=\"ds-note\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20\"/></svg><p>Times change on Wednesdays; pick the day above.</p></div>",
+      "css": ".ds-note{display:flex;gap:12px;align-items:flex-start;max-width:480px;padding:16px;border-radius:12px;background:var(--md-sys-color-surface-container-high,#efe6e5);color:var(--md-sys-color-on-surface,#1e1b1a);font:400 .875rem/1.25rem 'Roboto Flex',Roboto,system-ui,sans-serif;letter-spacing:.015625rem}.ds-note svg{color:var(--md-sys-color-primary,#91000a);flex:none}.ds-note p{margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Spec-True App",
+    "overview": "The wiki is a Material 3 app built to the letter of the spec, not in its spirit. Every atom on every page is a named M3 component: navigation rail and modal drawer, top app bar, search bar, two-line list, outlined and filled cards, filter, assist and label chips, segmented buttons, the four button emphases, expansion panels, linear progress. A new surface is assembled from these components with their M3 measurements; it does not invent its own containers or decorations. The point of following the spec closely is trust: the site reads as a well-made app a student can scan in seconds on a phone between classes, not as a marketing site.\n\nColour comes from one seed, Material Red 900, run through material-color-utilities so that every role is a generated tone rather than a picked hex. The secondary and neutral palettes are pulled down to near-zero chroma, so the whole scheme reads red and black: red is the voice of action and identity, warm near-greys and near-blacks carry everything else. Depth is tonal: surfaces are separated by stepping through the surface-container family, and shadows appear only on floating or hovered things. Density is moderate and list-first; the home page leads with a headline, one search bar and a list of destinations, never a hero banner or card grid.\n\nThe system replaced an older navy-gradient, hero-and-card-grid look. It must stay clearly student-made: the brand mark is a plain \"N\" monogram in a primary-container tile, never a crest or official school mark.",
+    "keyCharacteristics": [
+      "Material 3 components at spec measurements; no bespoke containers.",
+      "Scheme generated from seed #B71C1C; red and near-black, light and dark.",
+      "Roboto Flex on the M3 type scale, sentence case throughout.",
+      "Material Symbols Rounded, outlined at rest and filled when active.",
+      "Tonal elevation first; shadows only for floating surfaces and filled-button hover.",
+      "State layers on every interactive element (8% hover, 10% focus and pressed)."
+    ],
+    "rules": [
+      {
+        "name": "The Generated-Tone Rule",
+        "body": "Every colour on the site is a scheme role referenced through a `--md-sys-color-*` or `--md-ext-color-*` custom property. No literal hex in component CSS; a new colour need becomes a new harmonised custom role.",
+        "section": "colors"
+      },
+      {
+        "name": "The Selected-Is-Secondary Rule",
+        "body": "Selection and \"you are here\" are always secondary-container with on-secondary-container. Primary-container is identity (brand mark, avatars), not selection.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Every heading, label, button and chip is in sentence case. No uppercase transforms, no letter-spaced caps.",
+        "section": "typography"
+      },
+      {
+        "name": "The Scale-Only Rule",
+        "body": "Type sizes come from the M3 scale above. No in-between sizes, no bold headings: headings are weight 400 and hierarchy is carried by size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tonal-First Rule",
+        "body": "A surface earns a shadow only by floating over content (drawer, menu) or by hover on a filled button. Everything else is separated by tone or a 1px outline-variant border.",
+        "section": "elevation"
+      },
+      {
+        "name": "The State Layer Rule",
+        "body": "Every interactive element carries a state layer: an overlay of its own content colour at 8% on hover, 10% on focus and 10% when pressed, transitioning over 200ms on the emphasized curve. Focus also draws a 3px secondary outline at 2px offset.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build every new surface from the M3 components above at their stated sizes (40px buttons, 32px chips, 56px search bar and drawer items, 72px two-line rows, 48px icon buttons).",
+      "**Do** reference colours only through the `--md-sys-color-*` and `--md-ext-color-*` roles, and regenerate the scheme from seed #B71C1C with the documented overrides if it ever changes.",
+      "**Do** put the state layer (8% hover, 10% focus and pressed) and the 3px secondary focus outline on every interactive element.",
+      "**Do** use secondary-container with on-secondary-container for every selected or current state, and fill the icon (`FILL 1`) on the active destination.",
+      "**Do** use tonal surface steps for depth; reserve shadows for the drawer, menus, the focused search bar and filled-button hover.",
+      "**Do** write all headings, labels and buttons in sentence case.",
+      "**Do** re-fetch the Material Symbols subset with the new name in `icon_names` whenever an icon is added.",
+      "**Do** keep both light and dark schemes in step and test new components in both."
+    ],
+    "donts": [
+      "**Don't** put kicker or eyebrow labels above headings.",
+      "**Don't** use one-sided accent borders (a coloured left or top stripe on a card, note or list item); borders are full perimeters or full-width dividers.",
+      "**Don't** use emoji as icons; every icon is a Material Symbols Rounded glyph.",
+      "**Don't** add hero banners, gradient backgrounds or a card grid as the page opener; pages open with a display-small headline, a lede and the primary action.",
+      "**Don't** use uppercase or letter-spaced caps, or bold headings.",
+      "**Don't** introduce hand-picked hex values, the tertiary blue as decoration, or colours outside the generated scheme.",
+      "**Don't** use a school crest, official logo or official school wording; the brand mark stays a plain \"N\" monogram."
+    ]
+  }
+}

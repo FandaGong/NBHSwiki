@@ -1,18 +1,20 @@
 // Shared header, footer, dark mode, deep links and site-wide search.
 (function () {
   const PAGES = [
-    { href: 'index.html', label: 'Home', short: 'Home', icon: 'home' },
-    { href: 'electives.html', label: 'Year 9 & 10 Electives', short: 'Yr 9–10', icon: 'science' },
-    { href: 'hsc.html', label: 'Year 11 & 12', short: 'Yr 11–12', icon: 'school' },
-    { href: 'clubs.html', label: 'Clubs & Sport', short: 'Clubs', icon: 'groups' },
-    { href: 'study.html', label: 'Study Tips', short: 'Study', icon: 'auto_stories' },
-    { href: 'events.html', label: 'Events', short: 'Events', icon: 'event' },
-    { href: 'faq.html', label: 'FAQ', short: 'FAQ', icon: 'help' },
+    { href: 'index.html', desc: 'The wiki’s front page', label: 'Home', short: 'Home', icon: 'home' },
+    { href: 'electives.html', desc: '16 electives explained in detail', label: 'Year 9 & 10 electives', short: 'Yr 9–10', icon: 'science' },
+    { href: 'hsc.html', desc: 'HSC courses + unit calculator', label: 'Year 11 & 12', short: 'Yr 11–12', icon: 'school' },
+    { href: 'clubs.html', desc: 'Find a club that fits your vibe', label: 'Clubs & sport', short: 'Clubs', icon: 'groups' },
+    { href: 'study.html', desc: '7 pillars of studying smarter', label: 'Study tips', short: 'Study', icon: 'auto_stories' },
+    { href: 'events.html', desc: 'What’s on, term by term', label: 'Events', short: 'Events', icon: 'event' },
+    { href: 'faq.html', desc: 'Answers to common questions', label: 'FAQ', short: 'FAQ', icon: 'help' },
   ];
   const KYAN = 'https://kyangoh.wixsite.com/studylyticshub';
   const REPO = 'https://github.com/FandaGong/NBHSwiki';
 
-  const current = (location.pathname.split('/').pop() || 'index.html');
+  // GitHub Pages also serves pages without the .html extension (/clubs)
+  const last = location.pathname.split('/').pop();
+  const current = !last ? 'index.html' : /\.html?$/.test(last) ? last : last + '.html';
   const icon = name => `<span class="ms" aria-hidden="true">${name}</span>`;
   const cur = p => (p.href === current ? ' aria-current="page"' : '');
 
@@ -45,7 +47,7 @@
       scrim.classList.toggle('open', open);
       drawer.inert = !open;
       menuBtn.setAttribute('aria-expanded', String(open));
-      if (open) drawer.querySelector('[aria-current="page"], .drawer-item')?.focus();
+      if (open) (drawer.querySelector('[aria-current="page"]') || drawer.querySelector('.drawer-item')).focus();
       else if (drawer.contains(document.activeElement) || document.activeElement === document.body) menuBtn.focus();
     };
     menuBtn.addEventListener('click', () => setDrawer(true));
@@ -145,6 +147,8 @@
   if (input && results) {
     let index = null;
     let loading = null;
+    let failed = false;
+    const status = document.getElementById('search-status');
 
     async function buildIndex() {
       const parser = new DOMParser();
@@ -159,38 +163,120 @@
             href: p.href + '#' + el.id,
             text: (titleOf(el) + ' ' + textOf(el) + ' ' + (el.dataset.keywords || '')).toLowerCase().replace(/\s+/g, ' '),
           }));
-        } catch (e) { return []; }
+        } catch (e) { return null; }
       }));
-      index = all.flat();
+      failed = all.every(a => a === null);
+      index = all.filter(Boolean).flat();
     }
 
     const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+    const search = input.closest('.search');
+    const clearBtn = search.querySelector('.search-clear');
+    const backBtn = search.querySelector('.search-back');
+    const pageIcon = Object.fromEntries(PAGES.map(p => [p.label, p.icon]));
+    const row = (href, iconName, title, sub) =>
+      `<a class="state" href="${href}">${icon(iconName)}<span><span class="r-title">${esc(title)}</span><small>${esc(sub)}</small></span></a>`;
+
+    // M3 search view: docked under the bar on wider screens, full screen on phones
+    const setOpen = open => {
+      search.classList.toggle('open', open);
+      document.documentElement.classList.toggle('search-view-open', open && matchMedia('(max-width: 599px)').matches);
+      input.setAttribute('aria-expanded', String(open));
+      results.hidden = !open;
+      if (!open && status) status.textContent = '';
+    };
+
     async function render() {
-      const q = input.value.trim().toLowerCase();
-      if (!q) { results.hidden = true; return; }
+      const raw = input.value.trim();
+      const q = raw.toLowerCase();
+      clearBtn.hidden = !raw;
+      if (!q) {
+        results.innerHTML = '<p class="results-label">Jump to a page</p>' +
+          PAGES.filter(p => p.href !== 'index.html').map(p => row(p.href, p.icon, p.label, p.desc)).join('');
+        if (status) status.textContent = '';
+        return;
+      }
       if (!index) {
-        results.innerHTML = '<div class="empty">Searching…</div>'; results.hidden = false;
+        results.innerHTML = '<div class="empty">Searching…</div>';
         await (loading ||= buildIndex());
+        if (input.value.trim().toLowerCase() !== q) return; // the query changed while loading
+      }
+      if (failed) {
+        results.innerHTML = '<div class="empty">Search couldn’t load the wiki pages. Check your connection and refresh.</div>';
+        if (status) status.textContent = 'Search unavailable';
+        return;
       }
       const words = q.split(/\s+/);
       const matches = index
         .filter(i => words.every(w => i.text.includes(w)))
         .sort((a, b) => (b.title.toLowerCase().includes(q)) - (a.title.toLowerCase().includes(q)));
       results.innerHTML = matches.length
-        ? matches.slice(0, 15).map(m => `<a class="state" href="${m.href}">${esc(m.title)}<small>${esc(m.page)}</small></a>`).join('')
-        : '<div class="empty">No results found</div>';
-      results.hidden = false;
+        ? matches.slice(0, 15).map(m => row(m.href, pageIcon[m.page] || 'search', m.title, m.page)).join('')
+        : `<div class="empty">No results for “${esc(raw)}”</div>`;
+      if (status) status.textContent = matches.length ? `${Math.min(matches.length, 15)} result${matches.length === 1 ? '' : 's'}` : 'No results';
     }
 
-    input.addEventListener('focus', () => { loading ||= buildIndex(); });
-    input.addEventListener('input', render);
-    input.addEventListener('keydown', e => {
-      if (e.key === 'Enter') results.querySelector('a')?.click();
-      if (e.key === 'Escape') { input.value = ''; results.hidden = true; }
+    const open = () => { if (!search.classList.contains('open')) { setOpen(true); render(); } };
+    const close = (refocus) => { setOpen(false); if (refocus) input.focus({ preventScroll: true }); else input.blur(); };
+
+    input.addEventListener('focus', () => { loading ||= buildIndex(); open(); });
+    input.addEventListener('click', open);
+    input.addEventListener('input', () => { open(); render(); });
+    clearBtn.addEventListener('click', () => { input.value = ''; render(); input.focus(); });
+    backBtn.addEventListener('click', () => close(false));
+
+    // Keyboard: arrows move through the list, Enter opens, Escape clears then closes
+    search.addEventListener('keydown', e => {
+      const links = [...results.querySelectorAll('a')];
+      const i = links.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' && links.length) { e.preventDefault(); links[Math.min(i + 1, links.length - 1)].focus(); }
+      else if (e.key === 'ArrowUp' && links.length) { e.preventDefault(); i <= 0 ? input.focus() : links[i - 1].focus(); }
+      else if (e.key === 'Enter' && document.activeElement === input) { e.preventDefault(); links[0]?.click(); }
+      else if (e.key === 'Escape') {
+        e.preventDefault();
+        if (input.value) { input.value = ''; render(); input.focus(); }
+        else close(false);
+      }
     });
-    document.addEventListener('click', e => { if (!e.target.closest('.search')) results.hidden = true; });
+    document.addEventListener('pointerdown', e => { if (!e.target.closest('.search')) setOpen(false); });
+    search.addEventListener('focusout', e => { if (!search.contains(e.relatedTarget) && e.relatedTarget) setOpen(false); });
   }
+
+  // ---------- Ripple (M3 press feedback) ----------
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function ripple(el, x, y) {
+    if (calm.matches || !el) return;
+    const r = el.getBoundingClientRect();
+    const size = Math.hypot(Math.max(x - r.left, r.right - x), Math.max(y - r.top, r.bottom - y)) * 2;
+    const dot = document.createElement('span');
+    dot.className = 'ripple';
+    dot.style.cssText = `width:${size}px;height:${size}px;left:${x - r.left - size / 2}px;top:${y - r.top - size / 2}px`;
+    el.prepend(dot);
+    const done = () => { dot.classList.add('out'); setTimeout(() => dot.remove(), 400); };
+    const release = () => { removeEventListener('pointerup', release); removeEventListener('pointercancel', release); setTimeout(done, 120); };
+    addEventListener('pointerup', release); addEventListener('pointercancel', release);
+    if (x === r.left + r.width / 2 && y === r.top + r.height / 2) release(); // keyboard press
+  }
+  const rippleHost = t => {
+    const rail = t.closest('.rail-item');
+    if (rail) return rail.querySelector('.indicator');
+    return t.closest('.state');
+  };
+  document.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    ripple(rippleHost(e.target), e.clientX, e.clientY);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.repeat || (e.key !== 'Enter' && e.key !== ' ')) return;
+    const t = document.activeElement;
+    if (!t || t === input || !t.matches('a.state, button.state, summary.state, .rail-item, a.chip-btn')) return;
+    if (e.key === ' ' && t.tagName === 'A') return;
+    const host = rippleHost(t);
+    if (!host) return;
+    const r = host.getBoundingClientRect();
+    ripple(host, r.left + r.width / 2, r.top + r.height / 2);
+  });
 
   // ---------- Bell times: highlight the current period (Sydney time) ----------
   const bellTables = { regular: document.getElementById('bells-regular'), wed: document.getElementById('bells-wed') };
@@ -200,6 +286,8 @@
     const show = key => {
       tabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.bells === key)));
       Object.entries(bellTables).forEach(([k, t]) => { t.hidden = k !== key; });
+      const wedNote = document.getElementById('bell-wed-note');
+      if (wedNote) wedNote.hidden = key !== 'wed';
     };
     tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.bells)));
 

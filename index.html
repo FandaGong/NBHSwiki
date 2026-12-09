@@ -20,8 +20,14 @@
         <h1>The student guide to everything at Normanhurst.</h1>
         <p class="lede">Subjects, electives, clubs, sport, study tips and events, all in one place, written by students for students.</p>
         <div class="search">
-          <div class="search-bar"><span class="ms" aria-hidden="true">search</span><input id="search" type="search" placeholder="Try “robotics”, “Ext 1” or “Duke of Ed”" aria-label="Search the wiki" autocomplete="off"></div>
+          <div class="search-bar">
+            <span class="ms search-icon" aria-hidden="true">search</span>
+            <button class="icon-btn state search-back" type="button" aria-label="Close search"><span class="ms" aria-hidden="true">arrow_back</span></button>
+            <input id="search" type="search" placeholder="Try “robotics”, “Ext 1” or “Duke of Ed”" aria-label="Search the wiki" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+            <button class="icon-btn state search-clear" type="button" aria-label="Clear search" hidden><span class="ms" aria-hidden="true">close</span></button>
+          </div>
           <div id="search-results" class="search-results" hidden></div>
+          <p class="visually-hidden" id="search-status" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -30,10 +36,10 @@
       <div class="wrap">
         <h2 class="visually-hidden">Explore the wiki</h2>
         <ul class="dest-list">
-          <li><a class="dest-item state" href="electives.html"><span class="lead"><span class="ms" aria-hidden="true">science</span></span><span class="text"><strong>Year 9 &amp; 10 Electives</strong><span>16 electives explained in detail</span></span><span class="ms trail" aria-hidden="true">arrow_forward</span></a></li>
+          <li><a class="dest-item state" href="electives.html"><span class="lead"><span class="ms" aria-hidden="true">science</span></span><span class="text"><strong>Year 9 &amp; 10 electives</strong><span>16 electives explained in detail</span></span><span class="ms trail" aria-hidden="true">arrow_forward</span></a></li>
           <li><a class="dest-item state" href="hsc.html"><span class="lead"><span class="ms" aria-hidden="true">school</span></span><span class="text"><strong>Year 11 &amp; 12</strong><span>HSC courses + unit calculator</span></span><span class="ms trail" aria-hidden="true">arrow_forward</span></a></li>
-          <li><a class="dest-item state" href="clubs.html"><span class="lead"><span class="ms" aria-hidden="true">groups</span></span><span class="text"><strong>Clubs &amp; Sport</strong><span>Find a club that fits your vibe</span></span><span class="ms trail" aria-hidden="true">arrow_forward</span></a></li>
-          <li><a class="dest-item state" href="study.html"><span class="lead"><span class="ms" aria-hidden="true">menu_book</span></span><span class="text"><strong>Study Tips</strong><span>7 pillars of studying smarter</span></span><span class="ms trail" aria-hidden="true">arrow_forward</span></a></li>
+          <li><a class="dest-item state" href="clubs.html"><span class="lead"><span class="ms" aria-hidden="true">groups</span></span><span class="text"><strong>Clubs &amp; sport</strong><span>Find a club that fits your vibe</span></span><span class="ms trail" aria-hidden="true">arrow_forward</span></a></li>
+          <li><a class="dest-item state" href="study.html"><span class="lead"><span class="ms" aria-hidden="true">menu_book</span></span><span class="text"><strong>Study tips</strong><span>7 pillars of studying smarter</span></span><span class="ms trail" aria-hidden="true">arrow_forward</span></a></li>
           <li><a class="dest-item state" href="events.html"><span class="lead"><span class="ms" aria-hidden="true">calendar_month</span></span><span class="text"><strong>Events</strong><span>What’s on, term by term</span></span><span class="ms trail" aria-hidden="true">arrow_forward</span></a></li>
           <li><a class="dest-item state" href="faq.html"><span class="lead"><span class="ms" aria-hidden="true">help</span></span><span class="text"><strong>FAQ</strong><span>Answers to common questions</span></span><span class="ms trail" aria-hidden="true">arrow_forward</span></a></li>
         </ul>
@@ -49,15 +55,14 @@
           <article class="card" data-search data-title="School overview">
             <h3><span class="ms" aria-hidden="true">info</span>About NBHS</h3>
             <p>Founded in 1958, Normanhurst Boys High School is an academically selective public high school in Sydney’s Upper North Shore.</p>
-            <div class="stats">
-              <div class="stat"><strong>1958</strong><span>Founded</span></div>
-              <div class="stat"><strong>~730</strong><span>Students</span></div>
-              <div class="stat"><strong>7–12</strong><span>Years</span></div>
-              <div class="stat"><strong>Selective</strong><span>Public high school</span></div>
-            </div>
-            <span class="label">School motto</span>
-            <p class="motto">Know Thyself</p>
-            <span class="label">Core values</span>
+            <dl class="facts">
+              <div><dt>Founded</dt><dd>1958</dd></div>
+              <div><dt>Students</dt><dd>~730</dd></div>
+              <div><dt>Years</dt><dd>7–12</dd></div>
+              <div><dt>Type</dt><dd>Selective public high school</dd></div>
+              <div><dt>Motto</dt><dd>Know Thyself</dd></div>
+            </dl>
+            <h4 class="subhead">Core values</h4>
             <ul class="chips">
               <li>Integrity</li><li>Responsibility</li><li>Ethical conduct</li><li>Respect</li><li>Curiosity</li><li>Leadership</li><li>Camaraderie</li>
             </ul>
@@ -94,7 +99,7 @@
                 <tr data-start="750" data-end="900" data-note="It’s sport afternoon. Check the Teams timetable for your sport’s times."><td>Sport</td><td>From 12:30 pm</td></tr>
               </tbody>
             </table>
-            <p class="bell-status"><span class="ms" aria-hidden="true">sports_soccer</span><span>Wednesday is sport day. Certain sports leave early, so check the Teams timetable.</span></p>
+            <p class="bell-status" id="bell-wed-note" hidden><span class="ms" aria-hidden="true">sports_soccer</span><span>Wednesday is sport day. Certain sports leave early, so check the Teams timetable.</span></p>
             <p class="bell-status" id="bell-status"></p>
           </article>
         </div>

@@ -42,6 +42,24 @@
         ],
         "createdAt": "2026-12-09T10:08:26.572Z",
         "reason": "user pinned Material 3 colours from the theme tools; the page background is the #fff8f7 surface tone material-color-utilities generated from the #B71C1C seed"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "18px",
+        "files": [
+          "assets/style.css"
+        ],
+        "createdAt": "2026-12-09T10:21:25.485Z",
+        "reason": "Material Symbols icon glyph sizes (M3: 18px in chips and buttons, 20px in notes and status lines), documented in DESIGN.md Typography; not text"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "20px",
+        "files": [
+          "assets/style.css"
+        ],
+        "createdAt": "2026-12-09T10:21:25.502Z",
+        "reason": "Material Symbols icon glyph sizes (M3: 18px in chips and buttons, 20px in notes and status lines), documented in DESIGN.md Typography; not text"
       }
     ]
   }

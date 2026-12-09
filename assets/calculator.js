@@ -3,7 +3,8 @@
   const boxes = [...document.querySelectorAll('#faculties input[type=checkbox]')];
   const modeBtns = [...document.querySelectorAll('.calc-mode button')];
   const $ = id => document.getElementById(id);
-  const name = b => b.nextElementSibling.firstChild.textContent.trim();
+  // The label's own text node (ignores the unit badge and any ripple element)
+  const name = b => [...b.nextElementSibling.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()).textContent.trim();
   let mode = 11;
 
   try {

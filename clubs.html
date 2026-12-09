@@ -17,7 +17,7 @@
   <main>
     <section class="hero small">
       <div class="wrap">
-        <h1>Clubs, Leadership &amp; Sport</h1>
+        <h1>Clubs, leadership &amp; sport</h1>
         <p class="lede">Get involved, build your resume, and meet like-minded peers. Not sure where to start? Filter by when you’re free and what you’re into.</p>
       </div>
     </section>
@@ -29,16 +29,16 @@
             <span class="filter-label">When</span>
             <button class="chip-btn state" type="button" data-value="" aria-pressed="true">Any time</button>
             <button class="chip-btn state" type="button" data-value="Lunch" aria-pressed="false">Any lunch</button>
-            <button class="chip-btn state" type="button" data-value="Tue Lunch" aria-pressed="false">Tue Lunch</button>
-            <button class="chip-btn state" type="button" data-value="Fri Lunch" aria-pressed="false">Fri Lunch</button>
-            <button class="chip-btn state" type="button" data-value="Before School" aria-pressed="false">Before School</button>
-            <button class="chip-btn state" type="button" data-value="After School" aria-pressed="false">After School</button>
-            <button class="chip-btn state" type="button" data-value="Wed Afternoon" aria-pressed="false">Wed Afternoon</button>
+            <button class="chip-btn state" type="button" data-value="Tue Lunch" aria-pressed="false">Tue lunch</button>
+            <button class="chip-btn state" type="button" data-value="Fri Lunch" aria-pressed="false">Fri lunch</button>
+            <button class="chip-btn state" type="button" data-value="Before School" aria-pressed="false">Before school</button>
+            <button class="chip-btn state" type="button" data-value="After School" aria-pressed="false">After school</button>
+            <button class="chip-btn state" type="button" data-value="Wed Afternoon" aria-pressed="false">Wed afternoon</button>
           </div>
           <div class="filter-row" data-filter="vibe">
             <span class="filter-label">Vibe</span>
             <button class="chip-btn state" type="button" data-value="" aria-pressed="true">Any vibe</button>
-            <button class="chip-btn state" type="button" data-value="Chill / Drop-in" aria-pressed="false"><span class="ms" aria-hidden="true">mood</span>Chill / Drop-in</button>
+            <button class="chip-btn state" type="button" data-value="Chill / Drop-in" aria-pressed="false"><span class="ms" aria-hidden="true">mood</span>Chill / drop-in</button>
             <button class="chip-btn state" type="button" data-value="Competitive" aria-pressed="false"><span class="ms" aria-hidden="true">emoji_events</span>Competitive</button>
             <button class="chip-btn state" type="button" data-value="Creative" aria-pressed="false"><span class="ms" aria-hidden="true">brush</span>Creative</button>
             <button class="chip-btn state" type="button" data-value="STEM" aria-pressed="false"><span class="ms" aria-hidden="true">science</span>STEM</button>
@@ -51,7 +51,7 @@
 
         <div id="club-list">
           <div class="club-group">
-            <h2 class="group-title">STEM, Tech &amp; Strategy</h2>
+            <h2 class="group-title">STEM, tech &amp; strategy</h2>
             <div class="detail-cards">
               <article class="card detail club" data-search data-when="Lunch, Mon After School, Thu After School" data-vibe="STEM, Competitive" data-keywords="frc first robotics 4739">
                 <h3><span class="ms" aria-hidden="true">smart_toy</span>Thunderbolts Robotics (FRC Team 4739)</h3>
@@ -77,7 +77,7 @@
           </div>
 
           <div class="club-group">
-            <h2 class="group-title">Humanities, Speaking &amp; Community</h2>
+            <h2 class="group-title">Humanities, speaking &amp; community</h2>
             <div class="detail-cards">
               <article class="card detail club" data-search data-when="Fri Lunch" data-vibe="Chill / Drop-in, Community" data-keywords="christian faith bible">
                 <h3><span class="ms" aria-hidden="true">church</span>Connect (Friday Lunchtime Christian Group)</h3>
@@ -113,7 +113,7 @@
           </div>
 
           <div class="club-group">
-            <h2 class="group-title">Creative &amp; Performing Arts</h2>
+            <h2 class="group-title">Creative &amp; performing arts</h2>
             <div class="detail-cards">
               <article class="card detail club" data-search data-when="Before School, After School" data-vibe="Creative" data-keywords="band orchestra choir vocal concert stage">
                 <h3><span class="ms" aria-hidden="true">queue_music</span>Music Ensembles</h3>
@@ -140,7 +140,7 @@
           </div>
 
           <div class="club-group">
-            <h2 class="group-title">Leadership &amp; Personal Development</h2>
+            <h2 class="group-title">Leadership &amp; personal development</h2>
             <div class="detail-cards">
               <article class="card detail club" data-search data-when="Meetings" data-vibe="Leadership, Community" data-keywords="student representative council">
                 <h3><span class="ms" aria-hidden="true">how_to_vote</span>SRC (Student Representative Council)</h3>
@@ -161,7 +161,7 @@
           </div>
 
           <div class="club-group">
-            <h2 class="group-title">Sport &amp; Athletics</h2>
+            <h2 class="group-title">Sport &amp; athletics</h2>
             <div class="detail-cards">
               <article class="card detail club" data-search data-when="Lunch" data-vibe="Sport, Competitive, Chill / Drop-in" data-keywords="ping pong elo ladder">
                 <h3><span class="ms" aria-hidden="true">sports_tennis</span>Table Tennis Club</h3>
@@ -200,7 +200,8 @@
 
       // Show each card's tags
       cards.forEach(c => {
-        const tags = [...split(c.dataset.when).map(t => '<span class="ms" aria-hidden="true">schedule</span>' + t), ...split(c.dataset.vibe)];
+        const sentence = t => t === 'STEM' ? t : t.charAt(0) + t.slice(1).toLowerCase();
+        const tags = [...split(c.dataset.when).map(t => '<span class="ms" aria-hidden="true">schedule</span>' + sentence(t)), ...split(c.dataset.vibe).map(sentence)];
         c.insertAdjacentHTML('beforeend', `<div class="tags">${tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>`);
       });
 
